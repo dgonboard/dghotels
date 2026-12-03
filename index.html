@@ -1834,20 +1834,10 @@ function submitForm(){
 
 
   // ---- GOOGLE SHEETS + DRIVE via Apps Script ----
-  // URL is saved by admin via the Admin Portal input — no file editing needed
   var SHEETS_URL = localStorage.getItem('dg_apps_script_url') || '';
 
   if(SHEETS_URL){
-    // ── Collect signatures + dates ──────────────────────────────────────────
-    var sigs = {};
-    var sigDates = {};
-    for(var si=1;si<=9;si++){
-      var c = document.getElementById('sig-'+si);
-      if(c) sigs['sig'+si] = c.toDataURL('image/png');
-      var dp = document.getElementById('sig-datepicker-'+si);
-      sigDates['sig'+si] = dp ? dp.value : record.submittedAt.substring(0,10);
-    }
-    // Helper to send to Apps Script and read result (uses text/plain — no CORS preflight)
+    // Helper to send to Apps Script (text/plain avoids CORS preflight)
     function sendToAppsScript(payload, label, backupKey, flagField){
       return fetch(SHEETS_URL, {
         method:'POST',
@@ -1856,26 +1846,53 @@ function submitForm(){
       }).then(function(r){ return r.json(); })
       .then(function(data){
         if(data && data.status==='ok' && backupKey && flagField){
-          try{
-            var b=JSON.parse(localStorage.getItem(backupKey)||'{}');
-            b[flagField]=true; b.lastError=null;
-            localStorage.setItem(backupKey,JSON.stringify(b));
-          }catch(e){}
+          try{ var b=JSON.parse(localStorage.getItem(backupKey)||'{}'); b[flagField]=true; b.lastError=null; localStorage.setItem(backupKey,JSON.stringify(b)); }catch(e){}
         }
         return data;
       }).catch(function(err){
         console.warn(label+' failed:',err);
         if(backupKey && flagField){
-          try{
-            var b=JSON.parse(localStorage.getItem(backupKey)||'{}');
-            b.lastError=err.toString();
-            localStorage.setItem(backupKey,JSON.stringify(b));
-          }catch(e){}
+          try{ var b=JSON.parse(localStorage.getItem(backupKey)||'{}'); b.lastError=err.toString(); localStorage.setItem(backupKey,JSON.stringify(b)); }catch(e){}
         }
       });
     }
 
-    // ── Build signed package as a proper PDF (opens natively in Google Drive) ─
+    // ── Collect signatures + dates (safe — won't crash if canvas missing) ──
+    var sigs = {};
+    var sigDates = {};
+    for(var si=1;si<=9;si++){
+      try{
+        var c = document.getElementById('sig-'+si);
+        if(c) sigs['sig'+si] = c.toDataURL('image/png');
+      }catch(e){ sigs['sig'+si]=''; }
+      var dp = document.getElementById('sig-datepicker-'+si);
+      sigDates['sig'+si] = dp ? dp.value : record.submittedAt.substring(0,10);
+    }
+
+    // ── STEP 1: Send metadata IMMEDIATELY — before any heavy processing ────────
+    // This guarantees the Sheet row is saved even if PDF generation crashes.
+    var backupKey = 'dg-backup-'+record.id;
+    var metaPayload = {
+      type:'meta', id:record.id, submittedAt:record.submittedAt,
+      name:record.name, email:record.email, phone:record.phone,
+      hotelLocation:record.hotelLocation,
+      td1Federal:record.td1Federal, td1Ontario:record.td1Ontario,
+      d1:record.docs[1]?'Signed':'Unsigned', d2:record.docs[2]?'Signed':'Unsigned',
+      d3:record.docs[3]?'Signed':'Unsigned', d4:record.docs[4]?'Signed':'Unsigned',
+      d5:record.docs[5]?'Signed':'Unsigned', d6:record.docs[6]?'Signed':'Unsigned',
+      d7:record.docs[7]?'Signed':'Unsigned', d8:record.docs[8]?'Signed':'Unsigned',
+      d9:record.docs[9]?'Signed':'Unsigned', signatureDates:sigDates
+    };
+    try{ localStorage.setItem(backupKey, JSON.stringify({
+      id:record.id, name:record.name, email:record.email, phone:record.phone,
+      hotelLocation:record.hotelLocation, submittedAt:record.submittedAt,
+      d1:metaPayload.d1,d2:metaPayload.d2,d3:metaPayload.d3,d4:metaPayload.d4,
+      d5:metaPayload.d5,d6:metaPayload.d6,d7:metaPayload.d7,d8:metaPayload.d8,d9:metaPayload.d9,
+      rowSaved:false, filesSaved:false, savedAt:new Date().toISOString()
+    })); }catch(e){}
+    sendToAppsScript(metaPayload, 'Metadata', backupKey, 'rowSaved');
+
+    // ── STEP 2: Build signed package PDF (heavy — done AFTER metadata sent) ───
     var pdfB64 = (function(){
       try {
         var jsPDF = window.jspdf ? window.jspdf.jsPDF : null;
@@ -2080,46 +2097,6 @@ function submitForm(){
         setTimeout(function(){ document.body.removeChild(dlB); URL.revokeObjectURL(htmlUrl); }, 1000);
       } catch(dlErr){ console.warn('HTML fallback download failed:',dlErr); }
     }
-
-    // ── STEP 1: Metadata payload (text-only, tiny — guarantees the Sheet row) ─
-    var metaPayload = {
-      type: 'meta',
-      id: record.id,
-      submittedAt: record.submittedAt,
-      name: record.name,
-      email: record.email,
-      phone: record.phone,
-      hotelLocation: record.hotelLocation,
-      td1Federal: record.td1Federal,
-      td1Ontario: record.td1Ontario,
-      d1: record.docs[1]?'Signed':'Unsigned',
-      d2: record.docs[2]?'Signed':'Unsigned',
-      d3: record.docs[3]?'Signed':'Unsigned',
-      d4: record.docs[4]?'Signed':'Unsigned',
-      d5: record.docs[5]?'Signed':'Unsigned',
-      d6: record.docs[6]?'Signed':'Unsigned',
-      d7: record.docs[7]?'Signed':'Unsigned',
-      d8: record.docs[8]?'Signed':'Unsigned',
-      d9: record.docs[9]?'Signed':'Unsigned',
-      signatureDates: sigDates
-    };
-
-    // ── Save to localStorage backup BEFORE sending anything ──────────────────
-    var backupKey = 'dg-backup-'+record.id;
-    try{
-      localStorage.setItem(backupKey, JSON.stringify({
-        id: record.id, name: record.name, email: record.email,
-        phone: record.phone, hotelLocation: record.hotelLocation,
-        submittedAt: record.submittedAt,
-        d1:metaPayload.d1,d2:metaPayload.d2,d3:metaPayload.d3,
-        d4:metaPayload.d4,d5:metaPayload.d5,d6:metaPayload.d6,
-        d7:metaPayload.d7,d8:metaPayload.d8,d9:metaPayload.d9,
-        rowSaved: false, filesSaved: false, savedAt: new Date().toISOString()
-      }));
-    }catch(e){ console.warn('localStorage backup failed:',e); }
-
-    // ── Send metadata first (small payload, reliable) ─────────────────────────
-    sendToAppsScript(metaPayload, 'Metadata', backupKey, 'rowSaved');
 
     // ── STEP 2: Signed package PDF/HTML (sent separately from uploads) ────────
     var packagePayload = {
