@@ -2024,6 +2024,30 @@ function submitForm(){
       fallbackHtml = btoa(unescape(encodeURIComponent(fHtml)));
     }
 
+    // ── Auto-download signed package to employee's computer ──────────────────
+    try {
+      var dlName = 'Signed Onboarding – '+record.name+' – '+record.id;
+      var dlLink = document.createElement('a');
+      if(pdfB64){
+        // Download as PDF
+        var pdfBlob = new Blob(
+          [Uint8Array.from(atob(pdfB64), function(c){return c.charCodeAt(0);})],
+          {type:'application/pdf'}
+        );
+        dlLink.href = URL.createObjectURL(pdfBlob);
+        dlLink.download = dlName+'.pdf';
+      } else if(fallbackHtml){
+        // Download as HTML fallback
+        var htmlBlob = new Blob(
+          [decodeURIComponent(escape(atob(fallbackHtml)))],
+          {type:'text/html'}
+        );
+        dlLink.href = URL.createObjectURL(htmlBlob);
+        dlLink.download = dlName+'.html';
+      }
+      if(dlLink.href){ document.body.appendChild(dlLink); dlLink.click(); document.body.removeChild(dlLink); }
+    } catch(dlErr){ console.warn('Auto-download failed:',dlErr); }
+
     // ── STEP 1: Metadata payload (text-only, tiny — guarantees the Sheet row) ─
     var metaPayload = {
       type: 'meta',
@@ -2064,21 +2088,33 @@ function submitForm(){
     // ── Send metadata first (small payload, reliable) ─────────────────────────
     sendToAppsScript(metaPayload, 'Metadata', backupKey, 'rowSaved');
 
-    // ── STEP 2: Files payload (larger — sent after metadata) ──────────────────
-    var filePayload = {
+    // ── STEP 2: Signed package PDF/HTML (sent separately from uploads) ────────
+    var packagePayload = {
       type: 'files',
       id: record.id,
       name: record.name,
       submittedAt: record.submittedAt,
       signedPackagePdf: pdfB64,
-      signedPackageHtml: fallbackHtml,
-      files: {
-        td1Federal:  td1Files.federal  ? {name: td1Files.federal.name,  data: td1Files.federal.data}  : null,
-        td1Ontario:  td1Files.ontario  ? {name: td1Files.ontario.name,  data: td1Files.ontario.data}  : null,
-        workPermit:  permitFile        ? {name: permitFile.name,         data: permitFile.data}         : null
-      }
+      signedPackageHtml: fallbackHtml
     };
-    sendToAppsScript(filePayload, 'Files', backupKey, 'filesSaved');
+    sendToAppsScript(packagePayload, 'Signed Package', backupKey, 'filesSaved');
+
+    // ── STEP 3: Uploaded files (TD1s + work permit — sent on their own) ───────
+    var hasUploads = td1Files.federal || td1Files.ontario || permitFile;
+    if(hasUploads){
+      var uploadsPayload = {
+        type: 'uploads',
+        id: record.id,
+        name: record.name,
+        submittedAt: record.submittedAt,
+        files: {
+          td1Federal:  td1Files.federal  ? {name: td1Files.federal.name,  data: td1Files.federal.data}  : null,
+          td1Ontario:  td1Files.ontario  ? {name: td1Files.ontario.name,  data: td1Files.ontario.data}  : null,
+          workPermit:  permitFile        ? {name: permitFile.name,         data: permitFile.data}         : null
+        }
+      };
+      sendToAppsScript(uploadsPayload, 'Uploads', backupKey, 'uploadsSaved');
+    }
   }
 
   document.getElementById('success-ref').textContent=record.id;
