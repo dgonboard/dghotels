@@ -2001,6 +2001,9 @@ function submitForm(){
           footer(doc, di+1);
         }
 
+        // Trigger download immediately (within user gesture — most reliable method)
+        var dlFilename = 'Signed Onboarding – '+record.name+' – '+record.id+'.pdf';
+        doc.save(dlFilename);
         return doc.output('datauristring').split(',')[1];
       } catch(pdfErr){
         console.warn('PDF generation failed, using HTML fallback:', pdfErr);
@@ -2063,35 +2066,20 @@ function submitForm(){
       fallbackHtml = btoa(unescape(encodeURIComponent(fHtml)));
     }
 
-    // ── Auto-download signed package to employee's computer ──────────────────
-    try {
-      var dlName = 'Signed Onboarding – '+record.name+' – '+record.id;
-      if(pdfB64){
-        // Reconstruct PDF bytes from base64 and trigger download
-        var raw = atob(pdfB64);
-        var bytes = new Uint8Array(raw.length);
-        for(var bi=0;bi<raw.length;bi++) bytes[bi]=raw.charCodeAt(bi);
-        var pdfBlob = new Blob([bytes],{type:'application/pdf'});
-        var pdfUrl  = URL.createObjectURL(pdfBlob);
-        var dlA = document.createElement('a');
-        dlA.href = pdfUrl; dlA.download = dlName+'.pdf';
-        document.body.appendChild(dlA); dlA.click();
-        setTimeout(function(){ document.body.removeChild(dlA); URL.revokeObjectURL(pdfUrl); }, 1000);
-      } else {
-        // HTML fallback — build a fresh blob from the raw HTML (don't go through base64)
-        var jsPDF = window.jspdf ? window.jspdf.jsPDF : null;
-        // Re-use the fallback HTML string directly if we can, otherwise skip
-        if(fallbackHtml){
-          var rawHtml = decodeURIComponent(escape(atob(fallbackHtml)));
-          var htmlBlob = new Blob([rawHtml],{type:'text/html'});
-          var htmlUrl  = URL.createObjectURL(htmlBlob);
-          var dlB = document.createElement('a');
-          dlB.href = htmlUrl; dlB.download = dlName+'.html';
-          document.body.appendChild(dlB); dlB.click();
-          setTimeout(function(){ document.body.removeChild(dlB); URL.revokeObjectURL(htmlUrl); }, 1000);
-        }
-      }
-    } catch(dlErr){ console.warn('Auto-download failed:',dlErr); }
+    // ── Auto-download: PDF already downloaded via doc.save() above.
+    //    If jsPDF wasn't available, download the HTML fallback instead. ─────────
+    if(!pdfB64 && fallbackHtml){
+      try {
+        var rawHtml  = decodeURIComponent(escape(atob(fallbackHtml)));
+        var htmlBlob = new Blob([rawHtml],{type:'text/html'});
+        var htmlUrl  = URL.createObjectURL(htmlBlob);
+        var dlB = document.createElement('a');
+        dlB.href = htmlUrl;
+        dlB.download = 'Signed Onboarding – '+record.name+' – '+record.id+'.html';
+        document.body.appendChild(dlB); dlB.click();
+        setTimeout(function(){ document.body.removeChild(dlB); URL.revokeObjectURL(htmlUrl); }, 1000);
+      } catch(dlErr){ console.warn('HTML fallback download failed:',dlErr); }
+    }
 
     // ── STEP 1: Metadata payload (text-only, tiny — guarantees the Sheet row) ─
     var metaPayload = {
