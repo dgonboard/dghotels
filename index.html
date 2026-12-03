@@ -418,8 +418,8 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
         <span class="field-error" id="err-email">Please enter a valid email.</span>
       </div>
       <div class="form-group">
-        <label for="dob">Date of Birth *</label>
-        <input type="date" id="dob" min="1930-01-01" style="min-height:48px">
+        <label for="dob">Date of Birth (DD/MM/YYYY) *</label>
+        <input type="text" id="dob" placeholder="DD/MM/YYYY" maxlength="10">
         <span class="field-error" id="err-dob">Please enter your date of birth.</span>
       </div>
     </div>
@@ -575,14 +575,6 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
       </div>
     </div>
 
-    <div class="form-group" style="margin-top:6px">
-      <label for="voidChequeUpload">Upload Void Cheque or Direct Deposit Slip (PDF or photo) *</label>
-      <input type="file" id="voidChequeUpload" accept=".pdf,.jpg,.jpeg,.png" onchange="handleVoidChequeUpload(this)"
-        style="font-size:15px;padding:8px;border:1.5px dashed #aaa;border-radius:8px;background:#fafafa;min-height:48px;cursor:pointer;width:100%">
-      <span class="hint" id="voidcheque-upload-status">Upload a clear photo or scan of a void cheque or direct deposit slip.</span>
-      <span class="field-error" id="err-voidCheque">Please upload your void cheque or direct deposit slip.</span>
-    </div>
-
     <!-- VOID CHEQUE DIAGRAM -->
     <div class="cheque-diagram">
       <div class="cheque-header">
@@ -624,7 +616,7 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
     <div class="card-title"><span class="icon">📄</span> Documents &amp; Signatures</div>
     <p style="font-size:.85rem;color:var(--text-light);margin-bottom:12px">
       Please read each document carefully, complete any required fields, and sign at the bottom of each section.
-      All <strong>11 documents</strong> must be signed before you can submit.
+      All <strong>9 documents</strong> must be signed before you can submit.
     </p>
   </div>
 
@@ -1261,117 +1253,6 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
     </div>
   </div>
 
-  <div class="doc-card" id="doc-card-10">
-    <div class="doc-header" onclick="toggleDoc(10)">
-      <div class="doc-num">10</div>
-      <div class="doc-title">Attendance, Sick Calls &amp; Lateness Policy</div>
-      <span class="doc-badge unsigned" id="badge-10">Unsigned</span>
-      <span class="doc-chevron">▼</span>
-    </div>
-    <div class="doc-body" id="doc-body-10">
-      <div class="policy-doc">
-        <h2>Attendance, Sick Calls &amp; Lateness Policy</h2>
-        <p>We've seen a growing number of single-day sick calls and late arrivals across our hotels. Every last-minute absence or late start leaves your teammates short-staffed and puts more pressure on them. Starting now, we're putting a clear attendance process in place so everyone is treated fairly and consistently.</p>
-
-        <div class="section">
-          <h3>Process</h3>
-          <ul>
-            <li>If you can't work a shift, call your manager at least 5 hours before it starts, this will count as a missed shift.</li>
-            <li>If you're running late, call your manager as soon as you know. Arriving more than 5 minutes after your shift starts counts as a late arrival.</li>
-          </ul>
-          <p>If you have 3 single-day absences or late arrivals, in any combination, in any rolling 90 days, your manager will meet with you.</p>
-          <ul>
-            <li>Absences you have worked to arrange approved (by your Manager) coverage for will not be logged</li>
-            <li>Pre-approved time off will not be logged</li>
-          </ul>
-          <p><strong>Attendance steps</strong></p>
-          <table style="width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0 12px">
-            <tr style="text-align:left;border-bottom:1px solid #ddd"><th style="padding:6px 8px">Step</th><th style="padding:6px 8px">When</th><th style="padding:6px 8px">What happens</th></tr>
-            <tr style="border-bottom:1px solid #eee"><td style="padding:6px 8px">1</td><td style="padding:6px 8px">3 absences in 90 days</td><td style="padding:6px 8px">A supportive, non-disciplinary check-in with your manager</td></tr>
-            <tr style="border-bottom:1px solid #eee"><td style="padding:6px 8px">2</td><td style="padding:6px 8px">2 more absences in 90 days</td><td style="padding:6px 8px">A written letter setting out attendance expectations</td></tr>
-            <tr style="border-bottom:1px solid #eee"><td style="padding:6px 8px">3</td><td style="padding:6px 8px">2 more absences in 90 days</td><td style="padding:6px 8px">A written warning, with HR involved</td></tr>
-            <tr><td style="padding:6px 8px">4</td><td style="padding:6px 8px">Absences continue</td><td style="padding:6px 8px">A final warning or termination, decided by HR</td></tr>
-          </table>
-          <p>*Please note, a no-call/no-show will continue to be handled under our progressive discipline process.</p>
-          <p>If a health or family situation is affecting your attendance, talk to your manager. We'll work with you. You will never be asked for a doctor's note or a diagnosis for your ESA sick days.</p>
-          <p>Thank you for being there for your team.</p>
-        </div>
-      </div>
-
-      <div class="sig-section">
-        <h4>✍️ Acknowledgement – Attendance, Sick Calls &amp; Lateness Policy</h4>
-        <p style="font-size:.82rem;color:#555;margin-bottom:10px">By signing, I confirm I have read and understood the Attendance, Sick Calls &amp; Lateness Policy and agree to comply.</p>
-        <div class="sig-canvas-wrap">
-          <canvas class="sig-pad" id="sig-10" width="520" height="120"></canvas>
-        </div>
-        <div class="sig-controls">
-          <button class="btn btn-outline btn-sm" onclick="clearSig(10)">Clear</button>
-          <button class="btn btn-secondary btn-sm" onclick="acceptSig(10)">✅ Sign &amp; Accept</button>
-          <span class="sig-date" id="sig-date-10"></span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="doc-card" id="doc-card-11">
-    <div class="doc-header" onclick="toggleDoc(11)">
-      <div class="doc-num">11</div>
-      <div class="doc-title">Vacation Scheduling &amp; Extended Absence Policy</div>
-      <span class="doc-badge unsigned" id="badge-11">Unsigned</span>
-      <span class="doc-chevron">▼</span>
-    </div>
-    <div class="doc-body" id="doc-body-11">
-      <div class="policy-doc">
-        <h2>Vacation Scheduling &amp; Extended Absence Policy</h2>
-        <p>Our hotels depend on every team member being here when scheduled. When time off isn’t planned fairly, shifts go short and teammates carry the extra load. This policy sets one clear set of rules for booking vacation and taking time off, so that:</p>
-        <ul>
-          <li>everyone has the same fair chance to get the vacation weeks they want</li>
-          <li>everyone knows ahead of time what will and won’t be approved</li>
-          <li>every request is handled the same way, at every location, for every employee</li>
-        </ul>
-        <p>This policy applies to all hourly and salaried employees of Dhanoa Group Ltd. hotels in Ontario. Where the <em>Employment Standards Act, 2000</em> (ESA) or the Ontario <em>Human Rights Code</em> gives you more, the law applies.</p>
-
-        <div class="section">
-          <h3>Vacation Zones</h3>
-          <p>Vacation is taken one week at a time, in a Vacation Zone.</p>
-          <table style="width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0 12px">
-            <tr style="text-align:left;border-bottom:1px solid #ddd"><th style="padding:6px 8px">Vacation week</th><th style="padding:6px 8px">When it can be taken</th><th style="padding:6px 8px">Who it applies to</th></tr>
-            <tr style="border-bottom:1px solid #eee"><td style="padding:6px 8px">Week 1</td><td style="padding:6px 8px">Zone 1: January 1 to March 31</td><td style="padding:6px 8px">All employees with vacation earned</td></tr>
-            <tr style="border-bottom:1px solid #eee"><td style="padding:6px 8px">Week 2</td><td style="padding:6px 8px">Zone 2: June 1 to August 31</td><td style="padding:6px 8px">All employees with vacation earned</td></tr>
-            <tr><td style="padding:6px 8px">Week 3</td><td style="padding:6px 8px">Zone 1 or Zone 2</td><td style="padding:6px 8px">Employees with 5+ years of service</td></tr>
-          </table>
-          <ol>
-            <li>Submit your request to your Manager in email (to the store email).</li>
-            <li>Submit Zone 1 requests by <strong>November 30</strong> of the year before. Submit Zone 2 requests by <strong>April 30</strong>.</li>
-            <li>Requests are approved based on staffing needs. If too many people ask for the same week, requests are approved in the order received. Vacations cannot be stacked.</li>
-            <li>Your GM will approve or decline your request in writing within 14 days.</li>
-          </ol>
-          <p>Personal time off beyond your vacation entitlement is not approved. Requests to add unpaid days to a vacation week, or to take two or more weeks together, will be declined.</p>
-          <p><strong>A declined request is a final written warning.</strong> If you miss scheduled shifts to take time off that was declined or never approved, or you do not return on your return date, your employment will be terminated for cause, with no further warning.</p>
-          <p>This policy does not limit your right to:</p>
-          <ul>
-            <li>ESA leaves, including sick, family responsibility, bereavement, family caregiver, family medical, critical illness, pregnancy and parental leave</li>
-            <li>accommodation under the <em>Human Rights Code</em></li>
-            <li>time away for genuine emergencies, such as illness or a family emergency (must be supported by documentation).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="sig-section">
-        <h4>✍️ Acknowledgement – Vacation Scheduling &amp; Extended Absence Policy</h4>
-        <p style="font-size:.82rem;color:#555;margin-bottom:10px">By signing, I confirm I have read and understood the Vacation Scheduling &amp; Extended Absence Policy and agree to comply.</p>
-        <div class="sig-canvas-wrap">
-          <canvas class="sig-pad" id="sig-11" width="520" height="120"></canvas>
-        </div>
-        <div class="sig-controls">
-          <button class="btn btn-outline btn-sm" onclick="clearSig(11)">Clear</button>
-          <button class="btn btn-secondary btn-sm" onclick="acceptSig(11)">✅ Sign &amp; Accept</button>
-          <span class="sig-date" id="sig-date-11"></span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="nav-btns">
     <button class="btn btn-outline" onclick="prevStep(3)">← Back</button>
     <button class="btn btn-primary" onclick="nextStep(3)">Next: Review &amp; Submit →</button>
@@ -1440,87 +1321,35 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
             <li>Go to <a href="https://sheets.google.com" target="_blank" style="color:var(--ci-orange)">sheets.google.com</a> → create a new spreadsheet named <strong>DG Hotels Onboarding</strong></li>
             <li>Click <strong>Extensions → Apps Script</strong></li>
             <li>Delete any existing code and paste in this script (click to select all):<br>
-              <textarea readonly onclick="this.select()" style="width:100%;height:260px;font-size:.72rem;font-family:monospace;padding:8px;border:1px solid #ccc;border-radius:4px;margin-top:4px;background:#fff;resize:vertical">function getEmpFolder(d){
-  var root=DriveApp.getRootFolder();
-  var pIter=root.getFoldersByName('DG Hotels Onboarding');
-  var parent=pIter.hasNext()?pIter.next():root.createFolder('DG Hotels Onboarding');
-  var folderName=d.name+' – '+d.submittedAt.substring(0,10)+' – '+d.id;
-  var it=parent.getFoldersByName(folderName);
-  return {folder:it.hasNext()?it.next():parent.createFolder(folderName), name:folderName};
-}
-function saveFileFromData(folder,dataUrl,fileName,fallbackMime){
-  var b64=String(dataUrl).indexOf(',')>-1?String(dataUrl).split(',')[1]:String(dataUrl);
-  var mt=/\.pdf$/i.test(fileName)?'application/pdf':(fallbackMime||'image/jpeg');
-  folder.createFile(Utilities.newBlob(Utilities.base64Decode(b64),mt,fileName));
-}
-function doPost(e){
+              <textarea readonly onclick="this.select()" style="width:100%;height:260px;font-size:.72rem;font-family:monospace;padding:8px;border:1px solid #ccc;border-radius:4px;margin-top:4px;background:#fff;resize:vertical">function doPost(e){
   try{
     var d=JSON.parse(e.postData.contents);
-    var f=getEmpFolder(d);
-    var empFolder=f.folder;
-
-    // A) One uploaded file (sent in small pieces so no request is too big)
-    if(d.fileOnly){
-      var labels={td1Federal:'TD1 Federal',td1Ontario:'TD1 Ontario',workPermit:'Work Permit',voidCheque:'Void Cheque'};
-      var label=labels[d.fileKey]||d.fileKey;
-      var withName=(d.fileKey==='workPermit'||d.fileKey==='voidCheque');
-      var nm=label+' – '+d.name+(withName?' – '+d.fileName:'.pdf');
-      var total=d.chunkTotal||1, idx=d.chunkIndex||0;
-      if(total>1){
-        var pad=function(n){return ('0000'+n).slice(-4);};
-        empFolder.createFile('__part_'+d.fileKey+'_'+pad(idx), d.data, MimeType.PLAIN_TEXT);
-        if(idx===total-1){
-          var all='';
-          for(var i=0;i<total;i++){
-            var pit=empFolder.getFilesByName('__part_'+d.fileKey+'_'+pad(i));
-            var first=true;
-            while(pit.hasNext()){ var pf=pit.next(); if(first){ all+=pf.getBlob().getDataAsString(); first=false; } pf.setTrashed(true); }
-          }
-          saveFileFromData(empFolder,all,nm,'image/jpeg');
-        }
-      } else {
-        saveFileFromData(empFolder,d.data,nm,'image/jpeg');
-      }
-      return ContentService.createTextOutput(JSON.stringify({status:'ok',file:nm})).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    // A2) Final step: email everything in the employee's Drive folder
-    if(d.finalize){
-      var files=[], total=0, links=[], it2=empFolder.getFiles();
-      while(it2.hasNext()){ var fl=it2.next(); links.push(fl.getName()+': '+fl.getUrl()); total+=fl.getSize(); files.push(fl); }
-      var body='New onboarding submission\n\nName: '+d.name+'\nReference: '+d.id+'\nSubmitted: '+d.submittedAt+'\nDrive folder: '+empFolder.getUrl()+'\n\nFiles saved ('+files.length+'):\n'+links.join('\n');
-      var opts={name:'DG Hotels Onboarding'};
-      if(total<20*1024*1024){ opts.attachments=files.map(function(x){return x.getBlob();}); }
-      else { body+='\n\n(Files were too large to attach - use the Drive links above.)'; }
-      MailApp.sendEmail('upreet@dhanoagroup.com','Onboarding submission - '+d.name+' ('+d.id+')',body,opts);
-      return ContentService.createTextOutput(JSON.stringify({status:'ok',emailed:files.length})).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    // B) Main submission: sheet row + signed package
+    // 1. Log row to Google Sheet
     var sheet=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    if(sheet.getLastRow()===0){sheet.appendRow(['Ref ID','Submitted','Name','Email','Phone','Location','TD1 Federal','TD1 Ontario','D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11','Drive Folder']);}
-    sheet.appendRow([d.id,d.submittedAt,d.name,d.email,d.phone,d.hotelLocation,d.td1Federal,d.td1Ontario,d.d1,d.d2,d.d3,d.d4,d.d5,d.d6,d.d7,d.d8,d.d9,d.d10,d.d11,empFolder.getUrl()]);
-    try{
-      if(d.signedPackagePdf){
-        empFolder.createFile(Utilities.newBlob(Utilities.base64Decode(d.signedPackagePdf),'application/pdf','Signed Onboarding Package – '+d.name+'.pdf'));
-      } else if(d.signedPackageHtml){
-        empFolder.createFile(Utilities.newBlob(Utilities.base64Decode(d.signedPackageHtml),'text/html','Signed Onboarding Package – '+d.name+'.html'));
-      }
-    }catch(pkgErr){ Logger.log('Package error: '+pkgErr); }
-
-    // Older forms still send files inside the main request - each saved separately so one failure can't lose the rest
-    if(d.files){
-      var keys=['td1Federal','td1Ontario','workPermit'];
-      var labels2={td1Federal:'TD1 Federal',td1Ontario:'TD1 Ontario',workPermit:'Work Permit'};
-      keys.forEach(function(k){
-        try{
-          if(d.files[k]&&d.files[k].data){
-            saveFileFromData(empFolder,d.files[k].data,labels2[k]+' – '+d.name+(k==='workPermit'?' – '+d.files[k].name:'.pdf'),'image/jpeg');
-          }
-        }catch(fe){ Logger.log('File error '+k+': '+fe); }
-      });
+    if(sheet.getLastRow()===0){sheet.appendRow(['Ref ID','Submitted','Name','Email','Phone','Location','TD1 Federal','TD1 Ontario','D1','D2','D3','D4','D5','D6','D7','D8','D9','Drive Folder']);}
+    // 2. Create employee folder inside "DG Hotels Onboarding"
+    var root=DriveApp.getRootFolder();
+    var pIter=root.getFoldersByName('DG Hotels Onboarding');
+    var parent=pIter.hasNext()?pIter.next():root.createFolder('DG Hotels Onboarding');
+    var folderName=d.name+' – '+d.submittedAt.substring(0,10)+' – '+d.id;
+    var empFolder=parent.createFolder(folderName);
+    // 3. Save signed package — PDF if available (opens natively in Drive), else HTML fallback
+    if(d.signedPackagePdf){
+      var pdfBytes=Utilities.base64Decode(d.signedPackagePdf);
+      empFolder.createFile(Utilities.newBlob(pdfBytes,'application/pdf','Signed Onboarding Package – '+d.name+'.pdf'));
+    } else if(d.signedPackageHtml){
+      var htmlBytes=Utilities.base64Decode(d.signedPackageHtml);
+      empFolder.createFile(Utilities.newBlob(htmlBytes,'text/html','Signed Onboarding Package – '+d.name+'.html'));
     }
-    return ContentService.createTextOutput(JSON.stringify({status:'ok',folder:f.name})).setMimeType(ContentService.MimeType.JSON);
+    // 4. Save uploaded files (TD1s, work permit)
+    if(d.files){
+      if(d.files.td1Federal&&d.files.td1Federal.data){var b=d.files.td1Federal.data.split(',')[1];empFolder.createFile(Utilities.newBlob(Utilities.base64Decode(b),'application/pdf','TD1 Federal – '+d.name+'.pdf'));}
+      if(d.files.td1Ontario&&d.files.td1Ontario.data){var b=d.files.td1Ontario.data.split(',')[1];empFolder.createFile(Utilities.newBlob(Utilities.base64Decode(b),'application/pdf','TD1 Ontario – '+d.name+'.pdf'));}
+      if(d.files.workPermit&&d.files.workPermit.data){var b=d.files.workPermit.data.split(',')[1];var mt=d.files.workPermit.name.match(/\.pdf$/i)?'application/pdf':'image/jpeg';empFolder.createFile(Utilities.newBlob(Utilities.base64Decode(b),mt,'Work Permit – '+d.name+' – '+d.files.workPermit.name));}
+    }
+    // 5. Log sheet row
+    sheet.appendRow([d.id,d.submittedAt,d.name,d.email,d.phone,d.hotelLocation,d.td1Federal,d.td1Ontario,d.d1,d.d2,d.d3,d.d4,d.d5,d.d6,d.d7,d.d8,d.d9,empFolder.getUrl()]);
+    return ContentService.createTextOutput(JSON.stringify({status:'ok',folder:folderName})).setMimeType(ContentService.MimeType.JSON);
   }catch(err){
     return ContentService.createTextOutput(JSON.stringify({status:'error',message:err.toString()})).setMimeType(ContentService.MimeType.JSON);
   }
@@ -1540,6 +1369,16 @@ function doPost(e){
           <div id="script-url-status" style="margin-top:6px;font-size:.82rem"></div>
         </div>
 
+        <!-- Pending / Failed Syncs -->
+        <div id="pending-section" style="display:none;background:#fff8f0;border:1.5px solid #F7941D;border-radius:8px;padding:16px;margin-bottom:20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="color:#c0392b;margin:0">⚠️ Pending / Failed Google Drive Syncs</h3>
+            <span id="pending-count" style="font-size:.8rem;color:#888"></span>
+          </div>
+          <p style="font-size:.82rem;color:#555;margin:0 0 10px">These submissions were saved locally but may not have reached Google Drive. Use Retry to resend.</p>
+          <div id="pending-list"></div>
+        </div>
+
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
           <h3 style="color:var(--dg-green)">Employee Submissions (Local)</h3>
           <button class="btn btn-danger btn-sm" onclick="clearAllData()">🗑 Clear All Data</button>
@@ -1553,14 +1392,14 @@ function doPost(e){
                 <th>Hotel Location</th>
                 <th>Submitted</th>
                 <th>TD1 Files</th>
-                <th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>D8</th><th>D9</th><th>D10</th><th>D11</th>
+                <th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>D8</th><th>D9</th>
               </tr>
             </thead>
             <tbody id="adminTableBody"></tbody>
           </table>
           <p id="no-records" style="color:var(--text-light);font-size:.85rem;padding:16px 0;display:none">No submissions yet.</p>
         </div>
-        <p style="margin-top:12px;font-size:.72rem;color:#999">D1=Emp Info &amp; Agreement, D2=ESA Poster, D3=TD1 Tax, D4=CSS Form, D5=CSS Policy, D6=Accessible Workplace, D7=Discrimination/Harassment, D8=Fitness for Work, D9=Health &amp; Safety, D10=Attendance Policy, D11=Vacation Policy</p>
+        <p style="margin-top:12px;font-size:.72rem;color:#999">D1=Emp Info &amp; Agreement, D2=ESA Poster, D3=TD1 Tax, D4=CSS Form, D5=CSS Policy, D6=Accessible Workplace, D7=Discrimination/Harassment, D8=Fitness for Work, D9=Health &amp; Safety</p>
       </div>
     </div>
   </div>
@@ -1595,9 +1434,7 @@ var DOC_NAMES = {
   6:'Accessible Workplace Policy',
   7:'Discrimination, Harassment, Bullying & Violence Policy',
   8:'Fitness for Work Policy',
-  9:'Workplace Health & Safety Policy',
-  10:'Attendance, Sick Calls & Lateness Policy',
-  11:'Vacation Scheduling & Extended Absence Policy'
+  9:'Workplace Health & Safety Policy'
 };
 
 // ---- STEP NAVIGATION ----
@@ -1661,14 +1498,10 @@ function validateStep2(){
   req('institutionNo','err-institutionNo',function(e){ return /^\d{3}$/.test(e.value.trim()); });
   req('transitNo','err-transitNo',function(e){ return /^\d{5}$/.test(e.value.trim()); });
   req('accountNo','err-accountNo',function(e){ return e.value.trim().length>4; });
-  var vcErr = document.getElementById('err-voidCheque');
-  if(!voidChequeFile){ if(vcErr) vcErr.classList.add('show'); ok=false; } else { if(vcErr) vcErr.classList.remove('show'); }
   return ok;
 }
 
 // ---- SIN TOGGLE ----
-(function(){ var el=document.getElementById('dob'); if(el){ el.max=new Date().toISOString().split('T')[0]; } })();
-
 function toggleSin(){
   var inp = document.getElementById('sin');
   inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -1691,44 +1524,6 @@ function toggleWorkPermit(){
   block.classList.toggle('show', document.getElementById('workPermitCheck').checked);
 }
 
-// ---- VOID CHEQUE FILE UPLOAD ----
-var voidChequeFile = null;
-function handleVoidChequeUpload(input){
-  var file = input.files[0];
-  var status = document.getElementById('voidcheque-upload-status');
-  var err = document.getElementById('err-voidCheque');
-  voidChequeFile = null;
-  if(!file) return;
-  if(file.size > 10 * 1024 * 1024){
-    status.textContent = '⚠️ File too large (max 10MB).';
-    status.style.color = 'var(--danger)';
-    input.value = '';
-    return;
-  }
-  function done(name, data){
-    voidChequeFile = {name: name, data: data};
-    status.textContent = '✅ ' + file.name + ' — uploaded';
-    status.style.color = 'var(--success)';
-    if(err) err.classList.remove('show');
-  }
-  if(/^image\//i.test(file.type)){
-    var img = new Image(), u = URL.createObjectURL(file);
-    img.onload = function(){
-      var sc = Math.min(1, 1800/Math.max(img.width,img.height));
-      var cv = document.createElement('canvas'); cv.width = Math.round(img.width*sc); cv.height = Math.round(img.height*sc);
-      var cx = cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
-      var du = cv.toDataURL('image/jpeg',0.75); URL.revokeObjectURL(u);
-      done(file.name.replace(/\.[^.]+$/,'')+'.jpg', du);
-    };
-    img.onerror = function(){ URL.revokeObjectURL(u); status.textContent='⚠️ Could not read that image. Please try another file.'; status.style.color='var(--danger)'; };
-    img.src = u;
-    return;
-  }
-  var reader = new FileReader();
-  reader.onload = function(e){ done(file.name, e.target.result); };
-  reader.readAsDataURL(file);
-}
-
 // ---- PERMIT FILE UPLOAD ----
 var permitFile = null;
 function handlePermitUpload(input){
@@ -1739,21 +1534,6 @@ function handlePermitUpload(input){
     status.textContent = '⚠️ File too large (max 10MB).';
     status.style.color = 'var(--danger)';
     input.value = '';
-    return;
-  }
-  if(/^image\//i.test(file.type)){
-    var img = new Image(), u = URL.createObjectURL(file);
-    img.onload = function(){
-      var sc = Math.min(1, 1800/Math.max(img.width,img.height));
-      var cv = document.createElement('canvas'); cv.width = Math.round(img.width*sc); cv.height = Math.round(img.height*sc);
-      var cx = cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img,0,0,cv.width,cv.height);
-      var du = cv.toDataURL('image/jpeg',0.75); URL.revokeObjectURL(u);
-      permitFile = {name: file.name.replace(/\.[^.]+$/,'')+'.jpg', size: du.length*0.75, data: du};
-      status.textContent = '✅ ' + file.name + ' — uploaded';
-      status.style.color = 'var(--success)';
-    };
-    img.onerror = function(){ URL.revokeObjectURL(u); status.textContent='⚠️ Could not read that image. Please try another file.'; status.style.color='var(--danger)'; };
-    img.src = u;
     return;
   }
   var reader = new FileReader();
@@ -1783,7 +1563,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var todayStr = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 
   // Inject date field into each sig section and init pads
-  for(var i=1;i<=11;i++){
+  for(var i=1;i<=9;i++){
     var controls = document.querySelector('#sig-'+i).closest('.sig-section').querySelector('.sig-controls');
     if(controls){
       var dateRow = document.createElement('div');
@@ -1925,7 +1705,7 @@ function populateReview(){
     ['Full Name',document.getElementById('fullName').value],
     ['Email',document.getElementById('email').value],
     ['Phone',document.getElementById('phone').value],
-    ['Date of Birth',(function(v){var p=(v||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:v;})(document.getElementById('dob').value)],
+    ['Date of Birth',document.getElementById('dob').value],
     ['Address',document.getElementById('address').value+', '+document.getElementById('city').value+', '+document.getElementById('province').value+' '+document.getElementById('postal').value],
     ['SIN',mask(sin,3)],
     ['Hotel Location',document.getElementById('hotelLocation').value],
@@ -1944,7 +1724,6 @@ function populateReview(){
     ['Transit #',document.getElementById('transitNo').value],
     ['Account #',mask(acct,4)],
     ['Account Type',document.getElementById('accountType').value],
-    ['Void Cheque File',voidChequeFile?voidChequeFile.name:'Not uploaded'],
   ];
   b.innerHTML=bitems.map(function(it){
     return '<div class="review-item"><div class="lbl">'+it[0]+'</div><div class="val">'+it[1]+'</div></div>';
@@ -1952,7 +1731,7 @@ function populateReview(){
 
   var d=document.getElementById('review-docs');
   d.innerHTML='';
-  for(var i=1;i<=11;i++){
+  for(var i=1;i<=9;i++){
     var li=document.createElement('li');
     var signed=signedDocs[i];
     li.innerHTML='<span class="status-icon">'+(signed?'✅':'❌')+'</span> <strong>'+i+'.</strong> '+DOC_NAMES[i]+' — <em style="color:'+(signed?'var(--success)':'var(--danger)')+'">'+(signed?'Signed':'Not Signed')+'</em>';
@@ -1960,7 +1739,7 @@ function populateReview(){
   }
 
   // Show/hide warning
-  var allSigned=Object.keys(signedDocs).filter(function(k){ return signedDocs[k]; }).length===11;
+  var allSigned=Object.keys(signedDocs).filter(function(k){ return signedDocs[k]; }).length===9;
   document.getElementById('submit-warning').style.display=allSigned?'none':'block';
 }
 
@@ -1980,11 +1759,10 @@ function submitForm(){
   if(!/^\d{3}$/.test(document.getElementById('institutionNo').value.trim())) errors.push('3-digit institution number (Step 2)');
   if(!/^\d{5}$/.test(document.getElementById('transitNo').value.trim())) errors.push('5-digit transit number (Step 2)');
   if(!document.getElementById('accountNo').value.trim()) errors.push('Account number (Step 2)');
-  if(!voidChequeFile) errors.push('Void cheque upload (Step 2)');
 
   // Check all 9 docs signed
   var unsignedDocs = [];
-  for(var i=1;i<=11;i++){ if(!signedDocs[i]) unsignedDocs.push(DOC_NAMES[i]); }
+  for(var i=1;i<=9;i++){ if(!signedDocs[i]) unsignedDocs.push(DOC_NAMES[i]); }
   if(unsignedDocs.length > 0) errors.push('Unsigned documents: '+unsignedDocs.join(', '));
 
   if(errors.length > 0){
@@ -2007,7 +1785,7 @@ function submitForm(){
     td1Ontario: td1Files.ontario ? td1Files.ontario.name : '—',
     docs:{}
   };
-  for(var j=1;j<=11;j++){ record.docs[j]=signedDocs[j]||false; }
+  for(var j=1;j<=9;j++){ record.docs[j]=signedDocs[j]||false; }
 
   // Save to localStorage
   var existing=JSON.parse(localStorage.getItem('dg-hotels-onboarding')||'[]');
@@ -2024,11 +1802,38 @@ function submitForm(){
     // ── Collect signatures + dates ──────────────────────────────────────────
     var sigs = {};
     var sigDates = {};
-    for(var si=1;si<=11;si++){
+    for(var si=1;si<=9;si++){
       var c = document.getElementById('sig-'+si);
       if(c) sigs['sig'+si] = c.toDataURL('image/png');
       var dp = document.getElementById('sig-datepicker-'+si);
       sigDates['sig'+si] = dp ? dp.value : record.submittedAt.substring(0,10);
+    }
+    // Helper to send to Apps Script and read result (uses text/plain — no CORS preflight)
+    function sendToAppsScript(payload, label, backupKey, flagField){
+      return fetch(SHEETS_URL, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify(payload)
+      }).then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data && data.status==='ok' && backupKey && flagField){
+          try{
+            var b=JSON.parse(localStorage.getItem(backupKey)||'{}');
+            b[flagField]=true; b.lastError=null;
+            localStorage.setItem(backupKey,JSON.stringify(b));
+          }catch(e){}
+        }
+        return data;
+      }).catch(function(err){
+        console.warn(label+' failed:',err);
+        if(backupKey && flagField){
+          try{
+            var b=JSON.parse(localStorage.getItem(backupKey)||'{}');
+            b.lastError=err.toString();
+            localStorage.setItem(backupKey,JSON.stringify(b));
+          }catch(e){}
+        }
+      });
     }
 
     // ── Build signed package as a proper PDF (opens natively in Google Drive) ─
@@ -2072,7 +1877,7 @@ function submitForm(){
         y+=6;
         doc.setFontSize(11); doc.setFont(undefined,'bold'); doc.setTextColor(45,50,128);
         doc.text('Document Signing Summary', ml, y); y+=8;
-        for(var di=1;di<=11;di++){
+        for(var di=1;di<=9;di++){
           var ds = sigDates['sig'+di] ? new Date(sigDates['sig'+di]+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'}) : 'N/A';
           doc.setFontSize(9); doc.setFont(undefined,'normal'); doc.setTextColor(50,50,50);
           doc.text(di+'. '+DOC_NAMES[di], ml, y);
@@ -2082,7 +1887,7 @@ function submitForm(){
         footer(doc,1);
 
         // ── One page per signed document ────────────────────────────────────
-        for(var di=1;di<=11;di++){
+        for(var di=1;di<=9;di++){
           doc.addPage();
           var title = di+'. '+DOC_NAMES[di];
           navyBar(doc, title);
@@ -2108,11 +1913,6 @@ function submitForm(){
                     var t=li.textContent.trim(); if(t) txt+='  - '+t+'\n';
                   });
                   txt+='\n';
-                } else if(el.tagName==='TABLE'){
-                  el.querySelectorAll('tr').forEach(function(tr){
-                    var t=Array.from(tr.children).map(function(c){return c.textContent.trim();}).join(' | '); if(t) txt+='  - '+t+'\n';
-                  });
-                  txt+='\n';
                 }
               });
             });
@@ -2133,20 +1933,10 @@ function submitForm(){
 
           // Write body text, stop before signature box
           var sigBoxH=52, sigBoxY=ph-sigBoxH-12;
-          doc.setFont(undefined,'normal'); doc.setTextColor(40,40,40);
-          // Shrink the text a little for long documents so none of it is cut off
-          var fs=8.5, lh=4.3, lines=[];
+          doc.setFontSize(8.5); doc.setFont(undefined,'normal'); doc.setTextColor(40,40,40);
+          var lh=4.3;
           if(txt.trim()){
-            var sizes=[[8.5,4.3],[7.6,3.8],[6.8,3.4]];
-            for(var zi=0;zi<sizes.length;zi++){
-              fs=sizes[zi][0]; lh=sizes[zi][1];
-              doc.setFontSize(fs);
-              lines=doc.splitTextToSize(txt.trim(), cw);
-              if(y+lines.length*lh<=sigBoxY-2) break;
-            }
-          }
-          doc.setFontSize(fs);
-          if(txt.trim()){
+            var lines=doc.splitTextToSize(txt.trim(), cw);
             for(var li=0;li<lines.length;li++){
               if(y+lh>sigBoxY-2) break;
               doc.text(lines[li], ml, y); y+=lh;
@@ -2195,7 +1985,7 @@ function submitForm(){
         '<h1>Comfort Inn &amp; Suites Bradford — DG Hotels</h1>'+
         '<div class="meta">Employee: <strong>'+record.name+'</strong> | Email: '+record.email+
         ' | Phone: '+record.phone+'<br>Submitted: '+record.submittedAt+' | Reference: '+record.id+'</div>';
-      for(var fi=1;fi<=11;fi++){
+      for(var fi=1;fi<=9;fi++){
         var fCard=document.getElementById('doc-card-'+fi);
         var fTxt='';
         if(fCard){
@@ -2205,7 +1995,6 @@ function submitForm(){
             Array.from(sec.children).forEach(function(el){
               if(el.tagName==='H3') return;
               if(el.tagName==='P'){ fTxt+='<p>'+el.innerHTML+'</p>'; }
-              else if(el.tagName==='TABLE'){ fTxt+=el.outerHTML; }
               else if(el.tagName==='UL'||el.tagName==='OL'){
                 fTxt+='<'+el.tagName.toLowerCase()+'>';
                 el.querySelectorAll('li').forEach(function(li){ fTxt+='<li>'+li.innerHTML+'</li>'; });
@@ -2235,7 +2024,9 @@ function submitForm(){
       fallbackHtml = btoa(unescape(encodeURIComponent(fHtml)));
     }
 
-    var sheetsData = {
+    // ── STEP 1: Metadata payload (text-only, tiny — guarantees the Sheet row) ─
+    var metaPayload = {
+      type: 'meta',
       id: record.id,
       submittedAt: record.submittedAt,
       name: record.name,
@@ -2253,59 +2044,41 @@ function submitForm(){
       d7: record.docs[7]?'Signed':'Unsigned',
       d8: record.docs[8]?'Signed':'Unsigned',
       d9: record.docs[9]?'Signed':'Unsigned',
-      d10: record.docs[10]?'Signed':'Unsigned',
-      d11: record.docs[11]?'Signed':'Unsigned',
-      signatureDates: sigDates,
-      // Signed package — PDF preferred (opens natively in Drive), HTML fallback if PDF unavailable
-      signedPackagePdf: pdfB64,
-      signedPackageHtml: fallbackHtml,
-      // Uploaded files are sent in their own requests below (keeps each request small enough for Google to accept)
+      signatureDates: sigDates
     };
 
-    function postToDrive(payload){
-      return fetch(SHEETS_URL, {
-        method:'POST',
-        mode:'no-cors',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify(payload)
-      });
-    }
+    // ── Save to localStorage backup BEFORE sending anything ──────────────────
+    var backupKey = 'dg-backup-'+record.id;
+    try{
+      localStorage.setItem(backupKey, JSON.stringify({
+        id: record.id, name: record.name, email: record.email,
+        phone: record.phone, hotelLocation: record.hotelLocation,
+        submittedAt: record.submittedAt,
+        d1:metaPayload.d1,d2:metaPayload.d2,d3:metaPayload.d3,
+        d4:metaPayload.d4,d5:metaPayload.d5,d6:metaPayload.d6,
+        d7:metaPayload.d7,d8:metaPayload.d8,d9:metaPayload.d9,
+        rowSaved: false, filesSaved: false, savedAt: new Date().toISOString()
+      }));
+    }catch(e){ console.warn('localStorage backup failed:',e); }
 
-    var fileJobs = [];
-    if(voidChequeFile)   fileJobs.push({key:'voidCheque', name:voidChequeFile.name, data:voidChequeFile.data});
-    if(td1Files.federal) fileJobs.push({key:'td1Federal', name:td1Files.federal.name, data:td1Files.federal.data});
-    if(td1Files.ontario) fileJobs.push({key:'td1Ontario', name:td1Files.ontario.name, data:td1Files.ontario.data});
-    if(permitFile)       fileJobs.push({key:'workPermit', name:permitFile.name,       data:permitFile.data});
+    // ── Send metadata first (small payload, reliable) ─────────────────────────
+    sendToAppsScript(metaPayload, 'Metadata', backupKey, 'rowSaved');
 
-    // Each file is cut into small pieces (~0.9 MB) and sent one piece at a time, so no single request is too big.
-    async function sendFileInChunks(job){
-      var b64 = job.data.indexOf(',')>-1 ? job.data.split(',')[1] : job.data;
-      var CH = 900000;
-      var total = Math.max(1, Math.ceil(b64.length/CH));
-      for(var ci=0; ci<total; ci++){
-        var sent = false;
-        for(var attempt=0; attempt<3 && !sent; attempt++){
-          try {
-            await postToDrive({
-              fileOnly:true, id:record.id, name:record.name, submittedAt:record.submittedAt,
-              fileKey:job.key, fileName:job.name,
-              chunkIndex:ci, chunkTotal:total, data:b64.substr(ci*CH, CH)
-            });
-            sent = true;
-          } catch(err){ console.warn('Upload piece failed ('+job.key+' '+(ci+1)+'/'+total+'), attempt '+(attempt+1)+':',err); }
-        }
+    // ── STEP 2: Files payload (larger — sent after metadata) ──────────────────
+    var filePayload = {
+      type: 'files',
+      id: record.id,
+      name: record.name,
+      submittedAt: record.submittedAt,
+      signedPackagePdf: pdfB64,
+      signedPackageHtml: fallbackHtml,
+      files: {
+        td1Federal:  td1Files.federal  ? {name: td1Files.federal.name,  data: td1Files.federal.data}  : null,
+        td1Ontario:  td1Files.ontario  ? {name: td1Files.ontario.name,  data: td1Files.ontario.data}  : null,
+        workPermit:  permitFile        ? {name: permitFile.name,         data: permitFile.data}         : null
       }
-    }
-
-    // Main submission first (creates the Drive folder, logs the sheet row, saves the signed package),
-    // then each uploaded file, then a final email to the office.
-    (async function(){
-      try { await postToDrive(sheetsData); } catch(err){ console.warn('Sheets sync failed:',err); }
-      for(var fj=0; fj<fileJobs.length; fj++){ await sendFileInChunks(fileJobs[fj]); }
-      try {
-        await postToDrive({ finalize:true, id:record.id, name:record.name, submittedAt:record.submittedAt });
-      } catch(err){ console.warn('Email step failed:',err); }
-    })();
+    };
+    sendToAppsScript(filePayload, 'Files', backupKey, 'filesSaved');
   }
 
   document.getElementById('success-ref').textContent=record.id;
@@ -2340,10 +2113,76 @@ function openAdmin(){
   document.getElementById('admin-content').style.display='none';
 }
 function adminContentOpened(){
-  // Pre-fill saved Apps Script URL if present
   var saved = localStorage.getItem('dg_apps_script_url');
   var input = document.getElementById('appsScriptUrlInput');
   if(saved && input) input.value = saved;
+  loadPendingSubmissions();
+}
+
+function loadPendingSubmissions(){
+  var SHEETS_URL = localStorage.getItem('dg_apps_script_url') || '';
+  var pending = [];
+  for(var i=0;i<localStorage.length;i++){
+    var key = localStorage.key(i);
+    if(key && key.startsWith('dg-backup-')){
+      try{ pending.push({key:key, data:JSON.parse(localStorage.getItem(key))}); }catch(e){}
+    }
+  }
+  // Show only submissions where row or files aren't saved
+  var failed = pending.filter(function(p){ return !p.data.rowSaved || !p.data.filesSaved; });
+  var section = document.getElementById('pending-section');
+  var list = document.getElementById('pending-list');
+  var countEl = document.getElementById('pending-count');
+  if(!failed.length){ section.style.display='none'; return; }
+  section.style.display='block';
+  countEl.textContent = failed.length+' item'+(failed.length>1?'s':'');
+  list.innerHTML = failed.map(function(p){
+    var d=p.data;
+    var rowStatus = d.rowSaved ? '✅ Row saved' : '❌ Row missing';
+    var fileStatus = d.filesSaved ? '✅ Files saved' : '❌ Files missing';
+    return '<div style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px;margin-bottom:8px;font-size:.82rem">'+
+      '<strong>'+d.name+'</strong> — '+d.email+' — '+(d.submittedAt||'').substring(0,10)+'<br>'+
+      '<span style="color:#555">'+rowStatus+' &nbsp;|&nbsp; '+fileStatus+'</span>'+
+      (SHEETS_URL ? '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'+
+        (!d.rowSaved ? '<button class="btn btn-primary btn-sm" onclick="retryRow(\''+p.key+'\')">↺ Retry Row</button>' : '')+
+        (!d.filesSaved ? '<button class="btn btn-secondary btn-sm" onclick="retryFiles(\''+p.key+'\')">↺ Retry Files</button>' : '')+
+        '<button class="btn btn-sm" style="background:#eee;color:#555" onclick="dismissPending(\''+p.key+'\')">Dismiss</button>'+
+      '</div>' : '<p style="color:#c0392b;font-size:.78rem;margin-top:6px">⚠️ No Apps Script URL saved — cannot retry automatically. Check Admin setup.</p>')+
+    '</div>';
+  }).join('');
+}
+
+function retryRow(backupKey){
+  var SHEETS_URL = localStorage.getItem('dg_apps_script_url') || '';
+  if(!SHEETS_URL){ alert('Apps Script URL not saved.'); return; }
+  var b = JSON.parse(localStorage.getItem(backupKey)||'{}');
+  var metaPayload = {
+    type:'meta', id:b.id, submittedAt:b.submittedAt, name:b.name,
+    email:b.email, phone:b.phone, hotelLocation:b.hotelLocation,
+    td1Federal:b.td1Federal||'', td1Ontario:b.td1Ontario||'',
+    d1:b.d1,d2:b.d2,d3:b.d3,d4:b.d4,d5:b.d5,d6:b.d6,d7:b.d7,d8:b.d8,d9:b.d9
+  };
+  fetch(SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(metaPayload)})
+  .then(function(r){return r.json();}).then(function(data){
+    if(data&&data.status==='ok'){
+      b.rowSaved=true; localStorage.setItem(backupKey,JSON.stringify(b));
+      loadPendingSubmissions(); loadAdminTable();
+      alert('Row saved successfully!');
+    } else { alert('Retry failed: '+(data&&data.message||'Unknown error')); }
+  }).catch(function(err){ alert('Network error: '+err); });
+}
+
+function retryFiles(backupKey){
+  alert('File retry requires the full signed package, which is only available immediately after submission. Please ask the employee to re-submit, or contact your administrator to manually upload documents.');
+}
+
+function dismissPending(backupKey){
+  if(confirm('Mark this submission as handled and remove from this list?\n\nNote: this only removes it from the pending list — it does not delete any data.')){
+    var b = JSON.parse(localStorage.getItem(backupKey)||'{}');
+    b.rowSaved=true; b.filesSaved=true;
+    localStorage.setItem(backupKey,JSON.stringify(b));
+    loadPendingSubmissions();
+  }
 }
 function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('show'); }
 
@@ -2369,7 +2208,7 @@ function loadAdminTable(){
   data.forEach(function(r){
     var tr=document.createElement('tr');
     var docCells='';
-    for(var i=1;i<=11;i++){
+    for(var i=1;i<=9;i++){
       docCells+='<td style="text-align:center">'+(r.docs[i]?'<span class="check">✓</span>':'<span class="cross">✗</span>')+'</td>';
     }
     var td1Cell='<td style="font-size:.75rem">'+(r.td1Federal||'—')+'<br>'+(r.td1Ontario||'—')+'</td>';
