@@ -418,8 +418,8 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
         <span class="field-error" id="err-email">Please enter a valid email.</span>
       </div>
       <div class="form-group">
-        <label for="dob">Date of Birth (DD/MM/YYYY) *</label>
-        <input type="text" id="dob" placeholder="DD/MM/YYYY" maxlength="10">
+        <label for="dob">Date of Birth *</label>
+        <input type="date" id="dob" max="" style="cursor:pointer">
         <span class="field-error" id="err-dob">Please enter your date of birth.</span>
       </div>
     </div>
@@ -599,6 +599,18 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
         </div>
       </div>
       <div class="void-stamp">VOID</div>
+    </div>
+
+    <!-- VOID CHEQUE UPLOAD -->
+    <div class="form-group" style="margin-top:20px">
+      <label>Upload Void Cheque <span style="font-weight:400;color:var(--text-light)">(optional — image or PDF)</span></label>
+      <p style="font-size:.8rem;color:var(--text-light);margin:4px 0 10px">Take a photo of a void cheque or scan it and upload here. This confirms your banking details.</p>
+      <label id="void-upload-label" style="display:flex;align-items:center;gap:10px;padding:14px 18px;border:2px dashed var(--border);border-radius:8px;cursor:pointer;background:var(--light-bg);transition:border-color .2s">
+        <span style="font-size:1.4rem">📎</span>
+        <span id="void-upload-text" style="font-size:.85rem;color:var(--text-light)">Click to upload void cheque (JPG, PNG, or PDF)</span>
+        <input type="file" id="voidChequeInput" accept="image/*,.pdf" style="display:none" onchange="handleVoidChequeUpload(this)">
+      </label>
+      <div id="void-cheque-status" style="margin-top:6px;font-size:.82rem"></div>
     </div>
 
     <div class="nav-btns">
@@ -1524,6 +1536,33 @@ function toggleWorkPermit(){
   block.classList.toggle('show', document.getElementById('workPermitCheck').checked);
 }
 
+// ---- DOB MAX DATE (can't be born in the future) ----
+(function(){ var d=new Date(); document.getElementById('dob').max=d.toISOString().split('T')[0]; })();
+
+// ---- VOID CHEQUE UPLOAD ----
+var voidChequeFile = null;
+function handleVoidChequeUpload(input){
+  var file = input.files[0];
+  var status = document.getElementById('void-cheque-status');
+  var label  = document.getElementById('void-upload-text');
+  if(!file){ return; }
+  var maxMB = 10;
+  if(file.size > maxMB*1024*1024){
+    status.textContent = '⚠️ File too large (max '+maxMB+'MB).';
+    status.style.color = 'var(--danger)';
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    voidChequeFile = {name: file.name, size: file.size, data: ev.target.result};
+    label.textContent = '✅ ' + file.name + ' (' + (file.size/1024).toFixed(1) + ' KB)';
+    label.style.color = 'var(--success)';
+    status.textContent = '';
+    document.getElementById('void-upload-label').style.borderColor = 'var(--success)';
+  };
+  reader.readAsDataURL(file);
+}
+
 // ---- PERMIT FILE UPLOAD ----
 var permitFile = null;
 function handlePermitUpload(input){
@@ -2027,25 +2066,31 @@ function submitForm(){
     // ── Auto-download signed package to employee's computer ──────────────────
     try {
       var dlName = 'Signed Onboarding – '+record.name+' – '+record.id;
-      var dlLink = document.createElement('a');
       if(pdfB64){
-        // Download as PDF
-        var pdfBlob = new Blob(
-          [Uint8Array.from(atob(pdfB64), function(c){return c.charCodeAt(0);})],
-          {type:'application/pdf'}
-        );
-        dlLink.href = URL.createObjectURL(pdfBlob);
-        dlLink.download = dlName+'.pdf';
-      } else if(fallbackHtml){
-        // Download as HTML fallback
-        var htmlBlob = new Blob(
-          [decodeURIComponent(escape(atob(fallbackHtml)))],
-          {type:'text/html'}
-        );
-        dlLink.href = URL.createObjectURL(htmlBlob);
-        dlLink.download = dlName+'.html';
+        // Reconstruct PDF bytes from base64 and trigger download
+        var raw = atob(pdfB64);
+        var bytes = new Uint8Array(raw.length);
+        for(var bi=0;bi<raw.length;bi++) bytes[bi]=raw.charCodeAt(bi);
+        var pdfBlob = new Blob([bytes],{type:'application/pdf'});
+        var pdfUrl  = URL.createObjectURL(pdfBlob);
+        var dlA = document.createElement('a');
+        dlA.href = pdfUrl; dlA.download = dlName+'.pdf';
+        document.body.appendChild(dlA); dlA.click();
+        setTimeout(function(){ document.body.removeChild(dlA); URL.revokeObjectURL(pdfUrl); }, 1000);
+      } else {
+        // HTML fallback — build a fresh blob from the raw HTML (don't go through base64)
+        var jsPDF = window.jspdf ? window.jspdf.jsPDF : null;
+        // Re-use the fallback HTML string directly if we can, otherwise skip
+        if(fallbackHtml){
+          var rawHtml = decodeURIComponent(escape(atob(fallbackHtml)));
+          var htmlBlob = new Blob([rawHtml],{type:'text/html'});
+          var htmlUrl  = URL.createObjectURL(htmlBlob);
+          var dlB = document.createElement('a');
+          dlB.href = htmlUrl; dlB.download = dlName+'.html';
+          document.body.appendChild(dlB); dlB.click();
+          setTimeout(function(){ document.body.removeChild(dlB); URL.revokeObjectURL(htmlUrl); }, 1000);
+        }
       }
-      if(dlLink.href){ document.body.appendChild(dlLink); dlLink.click(); document.body.removeChild(dlLink); }
     } catch(dlErr){ console.warn('Auto-download failed:',dlErr); }
 
     // ── STEP 1: Metadata payload (text-only, tiny — guarantees the Sheet row) ─
@@ -2100,7 +2145,7 @@ function submitForm(){
     sendToAppsScript(packagePayload, 'Signed Package', backupKey, 'filesSaved');
 
     // ── STEP 3: Uploaded files (TD1s + work permit — sent on their own) ───────
-    var hasUploads = td1Files.federal || td1Files.ontario || permitFile;
+    var hasUploads = td1Files.federal || td1Files.ontario || permitFile || voidChequeFile;
     if(hasUploads){
       var uploadsPayload = {
         type: 'uploads',
@@ -2110,7 +2155,8 @@ function submitForm(){
         files: {
           td1Federal:  td1Files.federal  ? {name: td1Files.federal.name,  data: td1Files.federal.data}  : null,
           td1Ontario:  td1Files.ontario  ? {name: td1Files.ontario.name,  data: td1Files.ontario.data}  : null,
-          workPermit:  permitFile        ? {name: permitFile.name,         data: permitFile.data}         : null
+          workPermit:  permitFile        ? {name: permitFile.name,         data: permitFile.data}         : null,
+          voidCheque:  voidChequeFile    ? {name: voidChequeFile.name,     data: voidChequeFile.data}     : null
         }
       };
       sendToAppsScript(uploadsPayload, 'Uploads', backupKey, 'uploadsSaved');
