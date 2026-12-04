@@ -1437,6 +1437,10 @@ var currentStep = 1;
 var signedDocs = {};
 var sigCtx = {};
 
+// ---- APPS SCRIPT URL (baked in by admin — works on all devices) ----
+// This is set automatically when admin clicks "Download Updated Site"
+var DG_BAKED_URL = '';
+
 var DOC_NAMES = {
   1:'Employee Information & Agreement Package',
   2:'ESA Poster 2018',
@@ -1834,7 +1838,7 @@ function submitForm(){
 
 
   // ---- GOOGLE SHEETS + DRIVE via Apps Script ----
-  var SHEETS_URL = localStorage.getItem('dg_apps_script_url') || '';
+  var SHEETS_URL = DG_BAKED_URL || localStorage.getItem('dg_apps_script_url') || '';
 
   if(SHEETS_URL){
     // Helper to send to Apps Script (text/plain avoids CORS preflight)
@@ -2147,8 +2151,26 @@ function saveAppsScriptUrl(){
     return;
   }
   localStorage.setItem('dg_apps_script_url', url);
-  status.textContent = '✅ URL saved! Submissions will now sync to Google Sheets and Drive.';
-  status.style.color = 'var(--success)';
+  status.innerHTML =
+    '✅ URL saved for this browser.<br>' +
+    '<strong style="color:#c0392b">⚠️ Mobile users need the updated site file.</strong> ' +
+    '<button class="btn btn-primary btn-sm" style="margin-top:6px" onclick="downloadUpdatedSite()">⬇️ Download Updated Site File</button>' +
+    '<br><span style="font-size:.78rem;color:#555">Upload the downloaded file to GitHub Pages so all devices work.</span>';
+  status.style.color = 'var(--text-dark)';
+}
+
+function downloadUpdatedSite(){
+  var url = document.getElementById('appsScriptUrlInput').value.trim();
+  if(!url){ alert('Please save the URL first.'); return; }
+  // Read the current page HTML and bake the URL into DG_BAKED_URL constant
+  var html = document.documentElement.outerHTML;
+  html = html.replace(/var DG_BAKED_URL = '[^']*';/, "var DG_BAKED_URL = '" + url + "';");
+  var blob = new Blob([html], {type:'text/html'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 1000);
 }
 
 // ---- ADMIN ----
@@ -2167,7 +2189,7 @@ function adminContentOpened(){
 }
 
 function loadPendingSubmissions(){
-  var SHEETS_URL = localStorage.getItem('dg_apps_script_url') || '';
+  var SHEETS_URL = DG_BAKED_URL || localStorage.getItem('dg_apps_script_url') || '';
   var pending = [];
   for(var i=0;i<localStorage.length;i++){
     var key = localStorage.key(i);
@@ -2200,7 +2222,7 @@ function loadPendingSubmissions(){
 }
 
 function retryRow(backupKey){
-  var SHEETS_URL = localStorage.getItem('dg_apps_script_url') || '';
+  var SHEETS_URL = DG_BAKED_URL || localStorage.getItem('dg_apps_script_url') || '';
   if(!SHEETS_URL){ alert('Apps Script URL not saved.'); return; }
   var b = JSON.parse(localStorage.getItem(backupKey)||'{}');
   var metaPayload = {
