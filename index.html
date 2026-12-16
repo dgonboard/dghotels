@@ -210,6 +210,9 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f4f4;color:#222;min-h
 .policy-doc p{margin-bottom:10px}
 .policy-doc ul,.policy-doc ol{padding-left:20px;margin-bottom:10px}
 .policy-doc li{margin-bottom:5px}
+.policy-doc table.policy-table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:.84rem}
+.policy-doc table.policy-table th,.policy-doc table.policy-table td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+.policy-doc table.policy-table th{background:#eef0f8;font-weight:700}
 .policy-doc .section{margin-bottom:18px}
 .policy-doc .subsection{font-weight:700;margin-bottom:4px}
 
@@ -625,7 +628,7 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
     <div class="card-title"><span class="icon">📄</span> Documents &amp; Signatures</div>
     <p style="font-size:.85rem;color:var(--text-light);margin-bottom:12px">
       Please read each document carefully, complete any required fields, and sign at the bottom of each section.
-      All <strong>9 documents</strong> must be signed before you can submit.
+      All <strong>13 documents</strong> must be signed before you can submit.
     </p>
   </div>
 
@@ -648,8 +651,8 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
         </div>
 
         <div class="section">
-          <h3>(2) Cashier Agreement</h3>
-          <p>I accept responsibility for my Cash Float and Cash Receipts processed through my cash register during my shift as cashier. I agree that I will not allow anyone else access to my register or cash drawer without my consent. At the end of my shift I will ensure I have all required electronic payment receipts.</p>
+          <h3>(2) Front Desk Cash Agreement</h3>
+          <p>This section applies to employees who handle cash at the front desk. I accept responsibility for my cash float and the cash receipts processed during my shift at the front desk. I agree that I will not allow anyone else access to my cash drawer without my consent. At the end of my shift I will ensure I have all required electronic payment receipts.</p>
           <p>I am aware that a serious and/or frequent violation of any of the above procedure and/or the repeated occurrence of cash shortages will result in disciplinary action up to termination of employment.</p>
         </div>
 
@@ -674,8 +677,8 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
         </div>
 
         <div class="section">
-          <h3>(6) Store Policies</h3>
-          <p>I have read and understand the policies that were sent to my approved email address. This includes policies regarding: Store Policies A; Store Policies B; Discrimination, Harassment and Violence in the Workplace; Employee Use of Electronic Media; Performance Reviews and Personal Information Protection.</p>
+          <h3>(6) Hotel Policies</h3>
+          <p>I have read and understand the policies that were sent to my approved email address. This includes policies regarding: Hotel Policies; Discrimination, Harassment and Violence in the Workplace; Employee Use of Electronic Media; Performance Reviews and Personal Information Protection.</p>
           <p>I have also read and understand fully all agreements listed on this form. I understand that my employment is governed by these employment policies, as amended from time to time. I understand that a violation of these policies or agreements can and will result in disciplinary action and may result in termination.</p>
         </div>
 
@@ -702,7 +705,7 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
 
         <div class="section">
           <h3>(10) Overtime Agreement</h3>
-          <p>I agree that, if certain conditions are met (according to the Employment Standards Act), my hours of work may be averaged over two weeks or more up to a maximum of four weeks for purposes of calculating entitlement to overtime pay.</p>
+          <p>Overtime averaging is covered by a separate agreement. See Document 10, Overtime Averaging Agreement.</p>
         </div>
 
         <div class="section">
@@ -802,11 +805,11 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
     </div>
   </div>
 
-  <!-- ---- DOC 3: TD1 Tax Form 2025 ---- -->
+  <!-- ---- DOC 3: TD1 Tax Form 2026 ---- -->
   <div class="doc-card" id="doc-card-3">
     <div class="doc-header" onclick="toggleDoc(3)">
       <div class="doc-num">3</div>
-      <div class="doc-title">TD1 – 2025 Personal Tax Credits Return (Official CRA Form)</div>
+      <div class="doc-title">TD1 – 2026 Personal Tax Credits Return (Official CRA Form)</div>
       <span class="doc-badge unsigned" id="badge-3">Unsigned</span>
       <span class="doc-chevron">▼</span>
     </div>
@@ -816,7 +819,7 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
       <div style="background:#eaebf7;border:1.5px solid var(--ci-navy);border-radius:8px;padding:16px;margin-bottom:16px;font-size:.88rem;line-height:1.7">
         <strong style="color:var(--ci-navy);font-size:.95rem">📋 How to complete your TD1:</strong>
         <ol style="padding-left:18px;margin-top:8px">
-          <li><strong>Download</strong> the official 2025 fillable PDF using the button below.</li>
+          <li><strong>Download</strong> the official 2026 fillable PDFs using the button below.</li>
           <li><strong>Fill it in</strong> using Adobe Acrobat Reader (free) or your browser's PDF viewer.</li>
           <li><strong>Save the completed PDF</strong> to your device.</li>
           <li><strong>Upload it below</strong> so it's attached to your onboarding record.</li>
@@ -900,11 +903,11 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
 
         <div class="section">
           <h3>1. Do It Right From the Start</h3>
-          <p>While food and service quality are incredibly important, it is the experience guests have from the minute they walk in the door to the minute they exit that counts. We should aim to treat every guest as a guest in our own home.</p>
+          <p>While clean rooms and quality service are incredibly important, it is the experience guests have from the minute they walk in the door to the minute they exit that counts. We should aim to treat every guest as a guest in our own home.</p>
           <ul>
             <li>Greet your guests the minute they walk in the door.</li>
             <li>Don't interrupt — listen intently and pay attention to what they want; be respectful at all times.</li>
-            <li>Be thoroughly versed on your services — this is YOUR responsibility. Ask questions and repeat orders to make sure you get it right.</li>
+            <li>Be thoroughly versed on your services — this is YOUR responsibility. Ask questions and repeat back guest requests and reservation details to make sure you get it right.</li>
             <li>Never make guests feel like you want them to leave.</li>
           </ul>
         </div>
@@ -1000,7 +1003,6 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
           <p>Feedback regarding the way we provide goods and services to people with disabilities can be made via: Email, In-person, Telephone, Letter, or Website.</p>
           <p>All feedback will be directed to Upreet Dhanoa (President). Customers can expect to hear back in 2 business days.</p>
         </div>
-        <p style="font-size:.73rem;color:#888;margin-top:14px">December 2025 – December 2024 guidelines. The use of such form letters is not mandatory nor does it necessarily meet the strict legal requirement applicable in every individual circumstance.</p>
       </div>
 
       <div class="sig-section">
@@ -1073,7 +1075,6 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
             <li>Any of our policies that do not respect and promote the dignity and independence of people with disabilities will be modified or removed.</li>
           </ul>
         </div>
-        <p style="font-size:.73rem;color:#888;margin-top:14px">December 2024 – This is intended as a guideline and not as a required action.</p>
       </div>
 
       <div class="sig-section">
@@ -1127,7 +1128,7 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
 
         <div class="section">
           <h3>Reporting Complaints and Incidents</h3>
-          <p>An employee who is a victim of harassment, bullying, discrimination, or violence by another employee may inform the wrongdoer that the wrongdoer's comments or conduct is unwelcome. If the employee is not comfortable doing so, the employee must report the problem to his or her manager. If the manager is the source of the problem, the report must be made to the next level of management or the franchisee.</p>
+          <p>An employee who is a victim of harassment, bullying, discrimination, or violence by another employee may inform the wrongdoer that the wrongdoer's comments or conduct is unwelcome. If the employee is not comfortable doing so, the employee must report the problem to his or her manager. If the manager is the source of the problem, the report must be made to the next level of management.</p>
           <p>Threats or assaults of a serious nature must be reported to the local police. If an incident causes the employee to fear for his or her safety, the employee must call 9-1-1 immediately.</p>
         </div>
 
@@ -1135,7 +1136,6 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
           <h3>No Retaliation</h3>
           <p>There must be no retaliation against anyone who makes a bona fide report of harassment, discrimination, bullying, threats, or violence. Retaliation by another employee is strictly prohibited.</p>
         </div>
-        <p style="font-size:.73rem;color:#888;margin-top:14px">December 2024 – This is intended as a guideline for the franchisee's convenience and not as a required action.</p>
       </div>
 
       <div class="sig-section">
@@ -1194,7 +1194,6 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
           </ul>
           <p><strong>Enforcement:</strong> If there is reason to believe that an employee's job performance is being affected negatively by his or her use of intoxicating substances, the company has the right to inquire as to the nature of the problem and to take appropriate action, which may include disciplinary action up to and including termination of employment.</p>
         </div>
-        <p style="font-size:.73rem;color:#888;margin-top:14px">December 2024 – This is intended as a guideline for the franchisee's convenience and not as a required action.</p>
       </div>
 
       <div class="sig-section">
@@ -1236,7 +1235,6 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
             <li>It is in the best interest of all parties to consider Health and Safety in every activity. Commitment to Health and Safety is an integral part of this hotel.</li>
           </ul>
         </div>
-        <p style="font-size:.73rem;color:#888;margin-top:14px">December 2024 – This is intended as a guideline and not as a required action.</p>
       </div>
 
       <div class="sig-section">
@@ -1250,6 +1248,278 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
           <button class="btn btn-secondary btn-sm" onclick="acceptSig(9)">✅ Sign &amp; Accept</button>
           <span class="sig-date" id="sig-date-9"></span>
         </div><div class="sig-date-row" style="width: 100%; margin-top: 8px;"><label for="sig-datepicker-9">📅 Date Signed:</label><input type="date" id="sig-datepicker-9" value="2026-12-10"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- DOC 10: Overtime Averaging Agreement ---- -->
+  <div class="doc-card" id="doc-card-10">
+    <div class="doc-header" onclick="toggleDoc(10)">
+      <div class="doc-num">10</div>
+      <div class="doc-title">Overtime Averaging Agreement</div>
+      <span class="doc-badge unsigned" id="badge-10">Unsigned</span>
+      <span class="doc-chevron">&#9660;</span>
+    </div>
+    <div class="doc-body" id="doc-body-10">
+      <div class="policy-doc">
+        <h2>Overtime Averaging Agreement</h2>
+        <p style="font-size:.82rem;color:#555">Employment Standards Act, 2000 (Ontario), clause 22(2)(a)</p>
+
+        <div class="section">
+          <h3>Parties</h3>
+          <p>This agreement is made between DG Hotels &ndash; Comfort Inn &amp; Suites Bradford (the &ldquo;Employer&rdquo;) and the employee named in this onboarding package (the &ldquo;Employee&rdquo;).</p>
+        </div>
+
+        <div class="section">
+          <h3>Averaging of Hours</h3>
+          <p>The Employer and the Employee agree that, for the purpose of determining the Employee&rsquo;s entitlement to overtime pay, the Employee&rsquo;s hours of work may be averaged over a period of two (2) to four (4) consecutive weeks.</p>
+          <ul>
+            <li>Averaging periods are consecutive and do not overlap. Each averaging period will be between two (2) and four (4) weeks long.</li>
+            <li>Overtime pay of at least one and one-half (1.5) times the Employee&rsquo;s regular rate is payable for each hour worked in an averaging period that exceeds 44 hours multiplied by the number of weeks in the period (for example, more than 88 hours in a 2-week period, 132 hours in a 3-week period, or 176 hours in a 4-week period).</li>
+            <li>This agreement does not change the Employee&rsquo;s other rights under the Employment Standards Act, 2000, including limits on hours of work and required eating periods and rest periods. Working excess daily or weekly hours requires a separate written agreement.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h3>Term and Expiry</h3>
+          <p id="ot-term-text">This agreement takes effect on the date signed below and expires automatically two (2) years after that date. Agreement start date: <strong><span class="ot-start-text">[date signed]</span></strong>. Agreement expiry date: <strong><span class="ot-expiry-text">[calculated automatically]</span></strong>.</p>
+          <p>Neither the Employer nor the Employee may cancel this agreement before its expiry date unless both agree to cancel it in writing. A new agreement may be signed when this agreement expires.</p>
+        </div>
+
+        <div class="section">
+          <h3>Acknowledgement</h3>
+          <p>I acknowledge that I have read and understood this Overtime Averaging Agreement, that I have received the Ministry of Labour&rsquo;s information about employment standards (Document 2), and that the Employer will keep a copy of this agreement as required by the Employment Standards Act, 2000.</p>
+        </div>
+      </div>
+
+      <div class="sig-section">
+        <h4>&#9997;&#65039; Signature &ndash; Overtime Averaging Agreement</h4>
+        <p style="font-size:.82rem;color:#555;margin-bottom:10px">By signing, I agree to the Overtime Averaging Agreement above, including the averaging of my hours over periods of 2&ndash;4 weeks.</p>
+        <div class="sig-canvas-wrap">
+          <canvas class="sig-pad" id="sig-10" width="520" height="120"></canvas>
+        </div>
+        <div class="sig-controls">
+          <button class="btn btn-outline btn-sm" onclick="clearSig(10)">Clear</button>
+          <button class="btn btn-secondary btn-sm" onclick="acceptSig(10)">&#9989; Sign &amp; Accept</button>
+          <span class="sig-date" id="sig-date-10"></span>
+        </div>
+        <div class="sig-date-row" style="width:100%;margin-top:8px"><label for="sig-datepicker-10">&#128197; Date Signed (agreement start):</label><input type="date" id="sig-datepicker-10" onchange="updateOtTerms()"></div>
+        <div class="sig-date-row" style="width:100%"><label for="otExpiry">&#9203; Agreement Expiry (automatic, 2 years):</label><input type="date" id="otExpiry" readonly tabindex="-1" style="background:#f3f4f6;cursor:not-allowed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- DOC 11: Scheduling and Hours ---- -->
+  <div class="doc-card" id="doc-card-11">
+    <div class="doc-header" onclick="toggleDoc(11)">
+      <div class="doc-num">11</div>
+      <div class="doc-title">Scheduling and Hours Policy</div>
+      <span class="doc-badge unsigned" id="badge-11">Unsigned</span>
+      <span class="doc-chevron">&#9660;</span>
+    </div>
+    <div class="doc-body" id="doc-body-11">
+      <div class="policy-doc">
+        <h2>Scheduling and Hours</h2>
+        <div class="section">
+          <h3>Scheduling and Hours</h3>
+          <ol>
+            <li>Enter and leave through the main front doors. For safety and security, back doors are for deliveries and maintenance only and must never be propped open.</li>
+            <li>Arrive at least 5 minutes before your shift so you are in full uniform, with a working pen, and ready to start at your scheduled time. If a manager asks you to start early or stay late, that time is paid.</li>
+            <li>If you arrive more than 10 minutes early, wait quietly in the staff room. Do not hang around the building or property outside your shift, in or out of uniform.</li>
+            <li>Schedules are posted every Friday by 10:00 am, two weeks in advance. Knowing your schedule is your responsibility; not knowing it is not an excuse for missing a shift.</li>
+            <li>Once posted, the schedule only changes when the business needs it. If you need a change because of something unexpected, speak to the manager or supervisor on duty. Only management can change the schedule.</li>
+            <li>Clock in and out yourself. Clocking in or out for another team member, or asking someone to do it for you, is time fraud and will lead to discipline, up to and including termination.</li>
+            <li>Let your family know when your shift ends so they do not need to call the hotel.</li>
+            <li>To change your availability, email your request to cnb27@stayatchoice.com. Your direct supervisor will review and decide. Reducing your availability from what you had when you were hired is a significant change and may be denied. If the change is for medical, family or religious reasons, speak with HR first so we can look at accommodation.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="sig-section">
+        <h4>&#9997;&#65039; Acknowledgement &ndash; Scheduling and Hours Policy</h4>
+        <p style="font-size:.82rem;color:#555;margin-bottom:10px">By signing, I confirm I have read and understood the Scheduling and Hours Policy and agree to comply.</p>
+        <div class="sig-canvas-wrap"><canvas class="sig-pad" id="sig-11" width="520" height="120"></canvas></div>
+        <div class="sig-controls">
+          <button class="btn btn-outline btn-sm" onclick="clearSig(11)">Clear</button>
+          <button class="btn btn-secondary btn-sm" onclick="acceptSig(11)">&#9989; Sign &amp; Accept</button>
+          <span class="sig-date" id="sig-date-11"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- DOC 12: Attendance, Lateness and Vacation ---- -->
+  <div class="doc-card" id="doc-card-12">
+    <div class="doc-header" onclick="toggleDoc(12)">
+      <div class="doc-num">12</div>
+      <div class="doc-title">Attendance, Lateness and Vacation Policy</div>
+      <span class="doc-badge unsigned" id="badge-12">Unsigned</span>
+      <span class="doc-chevron">&#9660;</span>
+    </div>
+    <div class="doc-body" id="doc-body-12">
+      <div class="policy-doc">
+        <h2>Attendance, Lateness and Vacation</h2>
+        <div class="section">
+          <p>These rules follow the Dhanoa Group Attendance, Sick Calls &amp; Lateness Policy and the Dhanoa Group Vacation Scheduling &amp; Extended Absence Policy.</p>
+        </div>
+        <div class="section">
+          <h3>Sick calls and lateness</h3>
+          <ol>
+            <li>If you can&rsquo;t work a shift, call the hotel and speak to the Manager on Duty (MOD) at least 5 hours before it starts. It will count as a missed shift.</li>
+            <li>If you&rsquo;re running late, call the hotel and speak to the MOD as soon as you know. Arriving more than 5 minutes after your shift starts counts as a late arrival.</li>
+            <li>Missed shifts and late arrivals are logged in Payworks.</li>
+            <li>If you have 3 single-day absences or late arrivals, in any combination, in any rolling 90 days, your manager will meet with you.</li>
+            <li>These are not logged: absences you arranged manager-approved coverage for, and pre-approved time off.</li>
+            <li>A no-call/no-show is handled under our progressive discipline process.</li>
+            <li>If a health or family situation is affecting your attendance, talk to your manager. We&rsquo;ll work with you. You will never be asked for a doctor&rsquo;s note or a diagnosis for your ESA sick days.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>If absences continue</h3>
+          <p>If absences continue, these steps apply:</p>
+          <table class="policy-table">
+            <tr><th>Step</th><th>When</th><th>What happens</th></tr>
+            <tr><td>1</td><td>3 absences in 90 days</td><td>A supportive, non-disciplinary check-in with your manager</td></tr>
+            <tr><td>2</td><td>2 more absences in 90 days</td><td>A written letter setting out attendance expectations</td></tr>
+            <tr><td>3</td><td>2 more absences in 90 days</td><td>A written warning, with HR involved</td></tr>
+            <tr><td>4</td><td>Absences continue</td><td>A final warning or termination, decided by HR</td></tr>
+          </table>
+          <p>Days taken as ESA-protected leave (such as your 3 sick days) are not counted toward steps 2 to 4.</p>
+        </div>
+        <div class="section">
+          <h3>Requesting a day off</h3>
+          <ol start="8">
+            <li>To request time off, email cnb27@stayatchoice.com at least 14 days in advance with &ldquo;R-OFF&rdquo; in the subject line. Time off is given on a first-come, first-served basis and cannot be guaranteed.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Vacation</h3>
+          <p>Vacation is taken one week at a time, in a Vacation Zone.</p>
+          <table class="policy-table">
+            <tr><th>Vacation week</th><th>When it can be taken</th><th>Who it applies to</th></tr>
+            <tr><td>Week 1</td><td>Zone 1: January 1 to April 30</td><td>All employees with vacation earned</td></tr>
+            <tr><td>Week 2</td><td>Zone 2: October 1 to December 31</td><td>All employees with vacation earned</td></tr>
+            <tr><td>Week 3</td><td>Zone 1 or Zone 2</td><td>Employees with 5+ years of service</td></tr>
+          </table>
+          <p>Some locations may set different Vacation Zones based on their business patterns (for example, seasonal or tourist locations). Your manager will confirm your location&rsquo;s zones, and they will be posted in the hotel.</p>
+          <ol start="9">
+            <li>Email your vacation request to your direct supervisor at cnb27@stayatchoice.com.</li>
+            <li>Submit Zone 1 requests by November 30 of the year before. Submit Zone 2 requests by August 31.</li>
+            <li>Requests are approved based on staffing needs. If too many people ask for the same week, requests are approved in the order received. Vacations cannot be stacked.</li>
+            <li>Your GM will approve or decline your request in writing within 14 days.</li>
+            <li>Personal time off beyond your vacation entitlement is not approved. Requests to add unpaid days to a vacation week, or to take two or more weeks together, will be declined.</li>
+            <li>A declined request serves as a final written warning. If you miss scheduled shifts to take time off that was declined or never approved, or you do not return on your return date, your employment will be terminated for cause, with no further warning.</li>
+            <li>Vacation pay is paid as required by the ESA (at least 4% of your wages, or 6% after 5 years).</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Stat holidays</h3>
+          <ol start="16">
+            <li>The hotel operates every day, including Stat holidays, and you may be scheduled to work. Stat holidays are not automatically given off unless they fall during your approved vacation. Stat holiday schedules are made to meet business needs, and no one is entitled to work a Stat holiday.</li>
+            <li>You will receive Stat holiday pay as the ESA requires. If you work on a Stat holiday, you will be paid premium pay (1.5 times your regular rate) or given a substitute day off, as the ESA allows.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Your rights</h3>
+          <p>These rules do not limit your right to:</p>
+          <ul>
+            <li>ESA leaves, including sick, family responsibility, bereavement, family caregiver, family medical, critical illness, pregnancy and parental leave</li>
+            <li>accommodation under the Ontario Human Rights Code</li>
+            <li>time away for genuine emergencies, such as illness or a family emergency (must be supported by documentation)</li>
+            <li>long-term illness leave (up to 27 weeks) and job-search leave, where you are eligible under the ESA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sig-section">
+        <h4>&#9997;&#65039; Acknowledgement &ndash; Attendance, Lateness and Vacation Policy</h4>
+        <p style="font-size:.82rem;color:#555;margin-bottom:10px">By signing, I confirm I have read and understood the Attendance, Lateness and Vacation Policy and agree to comply.</p>
+        <div class="sig-canvas-wrap"><canvas class="sig-pad" id="sig-12" width="520" height="120"></canvas></div>
+        <div class="sig-controls">
+          <button class="btn btn-outline btn-sm" onclick="clearSig(12)">Clear</button>
+          <button class="btn btn-secondary btn-sm" onclick="acceptSig(12)">&#9989; Sign &amp; Accept</button>
+          <span class="sig-date" id="sig-date-12"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- DOC 13: Uniform, Nails, Hair and Hygiene ---- -->
+  <div class="doc-card" id="doc-card-13">
+    <div class="doc-header" onclick="toggleDoc(13)">
+      <div class="doc-num">13</div>
+      <div class="doc-title">Uniform, Nails, Hair and Hygiene Policy</div>
+      <span class="doc-badge unsigned" id="badge-13">Unsigned</span>
+      <span class="doc-chevron">&#9660;</span>
+    </div>
+    <div class="doc-body" id="doc-body-13">
+      <div class="policy-doc">
+        <h2>Uniform, Nails, Hair and Hygiene</h2>
+        <div class="section">
+          <p>These standards help our guests feel welcome, keep food and rooms safe, and protect your health and safety at work.</p>
+        </div>
+        <div class="section">
+          <h3>Uniform</h3>
+          <ol>
+            <li>Wear your full, clean hotel uniform and name tag for every shift. Your uniform is provided by the hotel and remains hotel property.</li>
+            <li>Uniforms must be clean, pressed, in good repair and properly fitted. Tell your manager if your uniform is damaged, worn out or no longer fits, and it will be replaced.</li>
+            <li>Wear clean, closed-toe, non-slip black shoes. Housekeeping, breakfast and maintenance staff must wear non-slip shoes at all times for safety.</li>
+            <li>Wear your uniform only at work and while travelling to and from work. Do not wear it for personal activities.</li>
+            <li>Only hotel-approved outerwear may be worn while serving guests.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Nails</h3>
+          <ol start="6">
+            <li>Keep your nails clean, neatly trimmed and at a length that does not get in the way of your work.</li>
+            <li>Breakfast attendants and anyone handling food must keep nails short and unpolished, with no artificial nails, nail art or gems, because these can chip into food.</li>
+            <li>Other staff may wear neat, well-kept nail polish in a single colour that is not chipped.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Hair</h3>
+          <ol start="9">
+            <li>Hair must be clean, neat and kept away from your face.</li>
+            <li>Breakfast attendants and anyone handling food must wear a hair restraint, such as a hat, hairnet or tie, as required by Ontario&rsquo;s food safety rules. Facial hair must be neat, and a beard restraint may be required in food areas.</li>
+            <li>Housekeeping and maintenance staff with long hair must tie it back so it cannot catch on equipment.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Jewellery</h3>
+          <ol start="12">
+            <li>Keep jewellery simple and minimal. For safety, food handlers may wear only a plain band ring and may not wear watches, bracelets or dangling jewellery.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Personal hygiene</h3>
+          <ol start="13">
+            <li>Come to work clean, with fresh breath and no body odour. Use deodorant, and keep perfume, cologne and scented products light, since some guests and co-workers have sensitivities.</li>
+            <li>Wash your hands at the start of your shift, after breaks, after using the washroom, after handling garbage or soiled linen, before handling food, and any time they are dirty.</li>
+            <li>Cover cuts and wounds with a clean bandage. Food handlers must also wear a glove over a bandaged hand.</li>
+            <li>Do not smoke, vape or chew gum in guest areas or while on duty. Smoking and vaping are only allowed in designated outdoor areas during your breaks.</li>
+            <li>Do not come to work if you have vomiting, diarrhea, fever or an infectious illness. Call the Manager on Duty as set out in the Attendance policy.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Accommodation</h3>
+          <ol start="18">
+            <li>These standards apply to all employees regardless of gender. If you need an exception for religious, medical, disability or other reasons protected by the Ontario Human Rights Code, speak with your manager or HR and we will work with you on an accommodation. Religious head coverings are welcome, and we will help you meet food safety requirements while wearing one.</li>
+          </ol>
+        </div>
+        <div class="section">
+          <h3>Not following this policy</h3>
+          <ol start="19">
+            <li>If you arrive out of uniform or do not meet these standards, your manager may ask you to correct it before starting your shift. Repeated issues will be handled through our progressive discipline process.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="sig-section">
+        <h4>&#9997;&#65039; Acknowledgement &ndash; Uniform, Nails, Hair and Hygiene Policy</h4>
+        <p style="font-size:.82rem;color:#555;margin-bottom:10px">By signing, I confirm I have read and understood the Uniform, Nails, Hair and Hygiene Policy and agree to comply.</p>
+        <div class="sig-canvas-wrap"><canvas class="sig-pad" id="sig-13" width="520" height="120"></canvas></div>
+        <div class="sig-controls">
+          <button class="btn btn-outline btn-sm" onclick="clearSig(13)">Clear</button>
+          <button class="btn btn-secondary btn-sm" onclick="acceptSig(13)">&#9989; Sign &amp; Accept</button>
+          <span class="sig-date" id="sig-date-13"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -1393,14 +1663,14 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
                 <th>Hotel Location</th>
                 <th>Submitted</th>
                 <th>TD1 Files</th>
-                <th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>D8</th><th>D9</th>
+                <th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>D8</th><th>D9</th><th>D10</th><th>D11</th><th>D12</th><th>D13</th>
               </tr>
             </thead>
             <tbody id="adminTableBody"></tbody>
           </table>
           <p id="no-records" style="color: var(--text-light); font-size: 0.85rem; padding: 16px 0px; display: block;">No submissions yet.</p>
         </div>
-        <p style="margin-top:12px;font-size:.72rem;color:#999">D1=Emp Info &amp; Agreement, D2=ESA Poster, D3=TD1 Tax, D4=CSS Form, D5=CSS Policy, D6=Accessible Workplace, D7=Discrimination/Harassment, D8=Fitness for Work, D9=Health &amp; Safety</p>
+        <p style="margin-top:12px;font-size:.72rem;color:#999">D1=Emp Info &amp; Agreement, D2=ESA Poster, D3=TD1 Tax, D4=CSS Form, D5=CSS Policy, D6=Accessible Workplace, D7=Discrimination/Harassment, D8=Fitness for Work, D9=Health &amp; Safety, D10=Overtime Averaging, D11=Scheduling &amp; Hours, D12=Attendance &amp; Vacation, D13=Uniform &amp; Hygiene</p>
       </div>
     </div>
   </div>
@@ -1433,14 +1703,19 @@ var DG_BAKED_URL = 'https://script.google.com/macros/s/AKfycbwUI1DbAluYqCYm_iMMW
 var DOC_NAMES = {
   1:'Employee Information & Agreement Package',
   2:'ESA Poster 2018',
-  3:'TD1 Tax Form 2021',
+  3:'TD1 Tax Form 2026',
   4:'Customer Service Standards (Form)',
   5:'Customer Service Standard Policy',
   6:'Accessible Workplace Policy',
   7:'Discrimination, Harassment, Bullying & Violence Policy',
   8:'Fitness for Work Policy',
-  9:'Workplace Health & Safety Policy'
+  9:'Workplace Health & Safety Policy',
+  10:'Overtime Averaging Agreement',
+  11:'Scheduling and Hours Policy',
+  12:'Attendance, Lateness and Vacation Policy',
+  13:'Uniform, Nails, Hair and Hygiene Policy'
 };
+var DOC_COUNT = 13;
 
 // ---- STEP NAVIGATION ----
 function showStep(n) {
@@ -1626,8 +1901,10 @@ document.addEventListener('DOMContentLoaded', function(){
   var todayStr = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 
   // Inject date field into each sig section and init pads
-  for(var i=1;i<=9;i++){
-    var controls = document.querySelector('#sig-'+i).closest('.sig-section').querySelector('.sig-controls');
+  for(var i=1;i<=DOC_COUNT;i++){
+    var existingDp = document.getElementById('sig-datepicker-'+i);
+    if(existingDp){ existingDp.value = todayStr; }
+    var controls = existingDp ? null : document.querySelector('#sig-'+i).closest('.sig-section').querySelector('.sig-controls');
     if(controls){
       var dateRow = document.createElement('div');
       dateRow.className = 'sig-date-row';
@@ -1638,6 +1915,7 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     initSigPad(i);
   }
+  updateOtTerms();
 });
 
 // ---- SIGNATURE PADS ----
@@ -1711,9 +1989,48 @@ function clearSig(n){
     var t=new Date();
     dp.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   }
+  if(n===10){ var ex=document.getElementById('otExpiry'); if(ex) ex.value=otExpiryFrom(dp?dp.value:''); updateOtStaticText(); }
+}
+function updateOtStaticText(){
+  var ot=getOtDetails();
+  document.querySelectorAll('.ot-start-text').forEach(function(el){ el.textContent = ot.start ? otNiceDate(ot.start) : '[date signed]'; });
+  document.querySelectorAll('.ot-expiry-text').forEach(function(el){ el.textContent = ot.expiry ? otNiceDate(ot.expiry) : '[calculated automatically]'; });
+}
+
+// ---- OVERTIME AVERAGING AGREEMENT (Doc 10) ----
+function otExpiryFrom(startStr){
+  if(!startStr) return '';
+  var p=startStr.split('-'); var y=+p[0], m=+p[1]-1, d=+p[2];
+  var e=new Date(y+2, m, d);
+  if(e.getMonth()!==m){ e=new Date(y+2, m+1, 0); } // Feb 29 -> Feb 28
+  return e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0');
+}
+function otNiceDate(str){
+  return str ? new Date(str+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'}) : '';
+}
+function getOtDetails(){
+  var dp=document.getElementById('sig-datepicker-10');
+  var start=dp?dp.value:'';
+  return { weeks: '2-4', start: start, expiry: otExpiryFrom(start) };
+}
+function updateOtTerms(){
+  var ot=getOtDetails();
+  var ex=document.getElementById('otExpiry'); if(ex) ex.value=ot.expiry;
+  document.querySelectorAll('.ot-start-text').forEach(function(el){ el.textContent = ot.start ? otNiceDate(ot.start) : '[date signed]'; });
+  document.querySelectorAll('.ot-expiry-text').forEach(function(el){ el.textContent = ot.expiry ? otNiceDate(ot.expiry) : '[calculated automatically]'; });
+  // Changing the terms after signing un-signs the agreement
+  if(signedDocs[10]){
+    signedDocs[10]=false; updateBadge(10,false);
+    var sd=document.getElementById('sig-date-10'); if(sd) sd.textContent='Terms changed - please sign again';
+    var c=document.getElementById('sig-10'); if(c) c.classList.remove('signed-canvas');
+  }
 }
 
 function acceptSig(n){
+  if(n===10){
+    var ot=getOtDetails();
+    if(!ot.start){ alert('Please select the date signed before signing.'); return; }
+  }
   var canvas=document.getElementById('sig-'+n);
   var ctx=sigCtx[n];
   if(!ctx) return;
@@ -1794,7 +2111,7 @@ function populateReview(){
 
   var d=document.getElementById('review-docs');
   d.innerHTML='';
-  for(var i=1;i<=9;i++){
+  for(var i=1;i<=DOC_COUNT;i++){
     var li=document.createElement('li');
     var signed=signedDocs[i];
     li.innerHTML='<span class="status-icon">'+(signed?'✅':'❌')+'</span> <strong>'+i+'.</strong> '+DOC_NAMES[i]+' — <em style="color:'+(signed?'var(--success)':'var(--danger)')+'">'+(signed?'Signed':'Not Signed')+'</em>';
@@ -1802,7 +2119,7 @@ function populateReview(){
   }
 
   // Show/hide warning
-  var allSigned=Object.keys(signedDocs).filter(function(k){ return signedDocs[k]; }).length===9;
+  var allSigned=Object.keys(signedDocs).filter(function(k){ return signedDocs[k]; }).length===DOC_COUNT;
   document.getElementById('submit-warning').style.display=allSigned?'none':'block';
 }
 
@@ -1823,9 +2140,9 @@ function submitForm(){
   if(!/^\d{5}$/.test(document.getElementById('transitNo').value.trim())) errors.push('5-digit transit number (Step 2)');
   if(!document.getElementById('accountNo').value.trim()) errors.push('Account number (Step 2)');
 
-  // Check all 9 docs signed
+  // Check all docs signed
   var unsignedDocs = [];
-  for(var i=1;i<=9;i++){ if(!signedDocs[i]) unsignedDocs.push(DOC_NAMES[i]); }
+  for(var i=1;i<=DOC_COUNT;i++){ if(!signedDocs[i]) unsignedDocs.push(DOC_NAMES[i]); }
   if(unsignedDocs.length > 0) errors.push('Unsigned documents: '+unsignedDocs.join(', '));
 
   if(errors.length > 0){
@@ -1848,7 +2165,7 @@ function submitForm(){
     td1Ontario: td1Files.ontario ? td1Files.ontario.name : '—',
     docs:{}
   };
-  for(var j=1;j<=9;j++){ record.docs[j]=signedDocs[j]||false; }
+  for(var j=1;j<=DOC_COUNT;j++){ record.docs[j]=signedDocs[j]||false; }
 
   // Save to localStorage
   var existing=JSON.parse(localStorage.getItem('dg-hotels-onboarding')||'[]');
@@ -1884,7 +2201,7 @@ function submitForm(){
     // ── Collect signatures + dates (safe — won't crash if canvas missing) ──
     var sigs = {};
     var sigDates = {};
-    for(var si=1;si<=9;si++){
+    for(var si=1;si<=DOC_COUNT;si++){
       try{
         var c = document.getElementById('sig-'+si);
         if(c) sigs['sig'+si] = c.toDataURL('image/png');
@@ -1905,13 +2222,21 @@ function submitForm(){
       d3:record.docs[3]?'Signed':'Unsigned', d4:record.docs[4]?'Signed':'Unsigned',
       d5:record.docs[5]?'Signed':'Unsigned', d6:record.docs[6]?'Signed':'Unsigned',
       d7:record.docs[7]?'Signed':'Unsigned', d8:record.docs[8]?'Signed':'Unsigned',
-      d9:record.docs[9]?'Signed':'Unsigned', signatureDates:sigDates
+      d9:record.docs[9]?'Signed':'Unsigned',
+      d10:record.docs[10]?'Signed':'Unsigned',
+      d11:record.docs[11]?'Signed':'Unsigned',
+      d12:record.docs[12]?'Signed':'Unsigned',
+      d13:record.docs[13]?'Signed':'Unsigned',
+      otPeriod:(getOtDetails().weeks? getOtDetails().weeks+' weeks':''),
+      otStart:getOtDetails().start, otExpiry:getOtDetails().expiry,
+      signatureDates:sigDates
     };
     try{ localStorage.setItem(backupKey, JSON.stringify({
       id:record.id, name:record.name, email:record.email, phone:record.phone,
       hotelLocation:record.hotelLocation, submittedAt:record.submittedAt,
       d1:metaPayload.d1,d2:metaPayload.d2,d3:metaPayload.d3,d4:metaPayload.d4,
-      d5:metaPayload.d5,d6:metaPayload.d6,d7:metaPayload.d7,d8:metaPayload.d8,d9:metaPayload.d9,
+      d5:metaPayload.d5,d6:metaPayload.d6,d7:metaPayload.d7,d8:metaPayload.d8,d9:metaPayload.d9,d10:metaPayload.d10,d11:metaPayload.d11,d12:metaPayload.d12,d13:metaPayload.d13,
+      otPeriod:metaPayload.otPeriod, otStart:metaPayload.otStart, otExpiry:metaPayload.otExpiry,
       rowSaved:false, filesSaved:false, savedAt:new Date().toISOString()
     })); }catch(e){}
     // meta must complete first so the Drive folder exists before files/uploads arrive
@@ -1958,17 +2283,25 @@ function submitForm(){
         y+=6;
         doc.setFontSize(11); doc.setFont(undefined,'bold'); doc.setTextColor(45,50,128);
         doc.text('Document Signing Summary', ml, y); y+=8;
-        for(var di=1;di<=9;di++){
+        for(var di=1;di<=DOC_COUNT;di++){
           var ds = sigDates['sig'+di] ? new Date(sigDates['sig'+di]+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'}) : 'N/A';
           doc.setFontSize(9); doc.setFont(undefined,'normal'); doc.setTextColor(50,50,50);
           doc.text(di+'. '+DOC_NAMES[di], ml, y);
           doc.text('Signed: '+ds, pw-ml, y, {align:'right'});
           y+=6.5;
         }
+        (function(){
+          var ot=getOtDetails();
+          if(ot.weeks||ot.start){
+            y+=3; doc.setFontSize(9); doc.setFont(undefined,'bold'); doc.setTextColor(45,50,128);
+            doc.text('Overtime Averaging Agreement: '+'2-4 week averaging period'+'  |  Start: '+(otNiceDate(ot.start)||'N/A')+'  |  Expires: '+(otNiceDate(ot.expiry)||'N/A'), ml, y);
+            y+=6.5;
+          }
+        })();
         footer(doc,1);
 
         // ── One page per signed document ────────────────────────────────────
-        for(var di=1;di<=9;di++){
+        for(var di=1;di<=DOC_COUNT;di++){
           doc.addPage();
           var title = di+'. '+DOC_NAMES[di];
           navyBar(doc, title);
@@ -1990,8 +2323,15 @@ function submitForm(){
                 if(el.tagName==='P'){
                   var t=el.textContent.trim(); if(t) txt+=t+'\n\n';
                 } else if(el.tagName==='UL'||el.tagName==='OL'){
-                  el.querySelectorAll('li').forEach(function(li){
-                    var t=li.textContent.trim(); if(t) txt+='  - '+t+'\n';
+                  var olStart = el.tagName==='OL' ? (parseInt(el.getAttribute('start'),10)||1) : 0;
+                  Array.from(el.querySelectorAll('li')).forEach(function(li,idx){
+                    var t=li.textContent.trim(); if(t) txt+=(olStart ? '  '+(olStart+idx)+'. ' : '  - ')+t+'\n';
+                  });
+                  txt+='\n';
+                } else if(el.tagName==='TABLE'){
+                  el.querySelectorAll('tr').forEach(function(tr){
+                    var cells=Array.from(tr.children).map(function(c){ return c.textContent.trim(); });
+                    txt+='  '+cells.join('  |  ')+'\n';
                   });
                   txt+='\n';
                 }
@@ -2019,9 +2359,17 @@ function submitForm(){
           if(txt.trim()){
             var lines=doc.splitTextToSize(txt.trim(), cw);
             for(var li=0;li<lines.length;li++){
-              if(y+lh>sigBoxY-2) break;
+              if(y+lh>ph-16){
+                footer(doc, doc.getNumberOfPages());
+                doc.addPage(); navyBar(doc, title+' (cont.)'); y=22;
+                doc.setFontSize(8.5); doc.setFont(undefined,'normal'); doc.setTextColor(40,40,40);
+              }
               doc.text(lines[li], ml, y); y+=lh;
             }
+          }
+          if(y>sigBoxY-2){
+            footer(doc, doc.getNumberOfPages());
+            doc.addPage(); navyBar(doc, title+' (cont.)'); y=22;
           }
 
           // Signature box
@@ -2040,7 +2388,7 @@ function submitForm(){
           doc.setFont(undefined,'normal'); doc.setFontSize(8.5);
           doc.text('Employee: '+record.name+'   |   Reference: '+record.id, ml+4, sigBoxY+43);
 
-          footer(doc, di+1);
+          footer(doc, doc.getNumberOfPages());
         }
 
         // Trigger download immediately (within user gesture — most reliable method)
@@ -2056,7 +2404,7 @@ function submitForm(){
     // ── Fallback: if PDF failed (e.g. CDN not loaded), build a clean HTML blob ─
     var fallbackHtml = null;
     if(!pdfB64){
-      var fCss='body{font-family:Arial,sans-serif;color:#222;max-width:860px;margin:0 auto;padding:30px}'+
+      var fCss='table{border-collapse:collapse;width:100%;margin:6px 0 12px}td,th{border:1px solid #ccc;padding:5px 7px;text-align:left;font-size:13px}body{font-family:Arial,sans-serif;color:#222;max-width:860px;margin:0 auto;padding:30px}'+
         'h1{color:#2D3280}h2{color:#2D3280;font-size:1rem;background:#eaebf7;padding:8px 12px;border-radius:4px;font-weight:700}'+
         'h3{color:#2D3280;font-size:.9rem;font-weight:700;margin:12px 0 4px}p{font-size:.85rem;line-height:1.6;margin:.4em 0}'+
         'ul,ol{font-size:.85rem;line-height:1.7;padding-left:20px}li{margin:.2em 0}'+
@@ -2069,7 +2417,7 @@ function submitForm(){
         '<h1>Comfort Inn &amp; Suites Bradford — DG Hotels</h1>'+
         '<div class="meta">Employee: <strong>'+record.name+'</strong> | Email: '+record.email+
         ' | Phone: '+record.phone+'<br>Submitted: '+record.submittedAt+' | Reference: '+record.id+'</div>';
-      for(var fi=1;fi<=9;fi++){
+      for(var fi=1;fi<=DOC_COUNT;fi++){
         var fCard=document.getElementById('doc-card-'+fi);
         var fTxt='';
         if(fCard){
@@ -2079,8 +2427,9 @@ function submitForm(){
             Array.from(sec.children).forEach(function(el){
               if(el.tagName==='H3') return;
               if(el.tagName==='P'){ fTxt+='<p>'+el.innerHTML+'</p>'; }
+              else if(el.tagName==='TABLE'){ fTxt+=el.outerHTML; }
               else if(el.tagName==='UL'||el.tagName==='OL'){
-                fTxt+='<'+el.tagName.toLowerCase()+'>';
+                fTxt+='<'+el.tagName.toLowerCase()+(el.getAttribute('start')?' start="'+el.getAttribute('start')+'"':'')+'>';
                 el.querySelectorAll('li').forEach(function(li){ fTxt+='<li>'+li.innerHTML+'</li>'; });
                 fTxt+='</'+el.tagName.toLowerCase()+'>';
               }
@@ -2315,7 +2664,8 @@ function retryRow(backupKey){
     type:'meta', id:b.id, submittedAt:b.submittedAt, name:b.name,
     email:b.email, phone:b.phone, hotelLocation:b.hotelLocation,
     td1Federal:b.td1Federal||'', td1Ontario:b.td1Ontario||'',
-    d1:b.d1,d2:b.d2,d3:b.d3,d4:b.d4,d5:b.d5,d6:b.d6,d7:b.d7,d8:b.d8,d9:b.d9
+    d1:b.d1,d2:b.d2,d3:b.d3,d4:b.d4,d5:b.d5,d6:b.d6,d7:b.d7,d8:b.d8,d9:b.d9,d10:b.d10||'',d11:b.d11||'',d12:b.d12||'',d13:b.d13||'',
+    otPeriod:b.otPeriod||'', otStart:b.otStart||'', otExpiry:b.otExpiry||''
   };
   fetch(SHEETS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(metaPayload)})
   .then(function(r){return r.json();}).then(function(data){
@@ -2363,7 +2713,7 @@ function loadAdminTable(){
   data.forEach(function(r){
     var tr=document.createElement('tr');
     var docCells='';
-    for(var i=1;i<=9;i++){
+    for(var i=1;i<=DOC_COUNT;i++){
       docCells+='<td style="text-align:center">'+(r.docs[i]?'<span class="check">✓</span>':'<span class="cross">✗</span>')+'</td>';
     }
     var td1Cell='<td style="font-size:.75rem">'+(r.td1Federal||'—')+'<br>'+(r.td1Ontario||'—')+'</td>';
