@@ -1681,9 +1681,11 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
   <div class="modal-box">
     <div class="success-icon">🎉</div>
     <h2>Welcome to Comfort Inn &amp; Suites Bradford!</h2>
-    <p>Your onboarding package has been submitted successfully. Your manager will review your documents shortly.</p>
+    <p id="success-msg">Your onboarding package has been submitted successfully. Your manager will review your documents shortly.</p>
     <div class="ref" id="success-ref">DGH-000000</div>
-    <button class="btn btn-secondary" onclick="document.getElementById('successModal').classList.remove('show');resetForm()">Start New Submission</button>
+    <div id="save-status" style="display:none;margin:0 0 18px;padding:12px 14px;border-radius:8px;font-size:.9rem;line-height:1.5"></div>
+    <button class="btn btn-primary" id="download-copy-btn" style="display:none;margin-bottom:10px" onclick="downloadMyCopy()">&#11015;&#65039; Download my signed copy</button>
+    <button class="btn btn-secondary" id="new-submission-btn" onclick="document.getElementById('successModal').classList.remove('show');resetForm()">Start New Submission</button>
   </div>
 </div>
 
@@ -2168,16 +2170,20 @@ function submitForm(){
   for(var j=1;j<=DOC_COUNT;j++){ record.docs[j]=signedDocs[j]||false; }
 
   // Save to localStorage
-  var existing=JSON.parse(localStorage.getItem('dg-hotels-onboarding')||'[]');
-  existing.push(record);
-  localStorage.setItem('dg-hotels-onboarding',JSON.stringify(existing));
+  try{
+    var existing=JSON.parse(localStorage.getItem('dg-hotels-onboarding')||'[]');
+    existing.push(record);
+    localStorage.setItem('dg-hotels-onboarding',JSON.stringify(existing));
+  }catch(lsErr){ console.warn('Local record not saved:',lsErr); }
 
 
 
   // ---- GOOGLE SHEETS + DRIVE via Apps Script ----
-  var SHEETS_URL = DG_BAKED_URL || localStorage.getItem('dg_apps_script_url') || '';
+  var SHEETS_URL = DG_BAKED_URL;
+  if(!SHEETS_URL){ try{ SHEETS_URL = localStorage.getItem('dg_apps_script_url') || ''; }catch(e){ SHEETS_URL=''; } }
 
   if(SHEETS_URL){
+    showSaving();
     // Helper to send to Apps Script (text/plain avoids CORS preflight)
     function sendToAppsScript(payload, label, backupKey, flagField){
       return fetch(SHEETS_URL, {
@@ -2393,7 +2399,7 @@ function submitForm(){
 
         // Trigger download immediately (within user gesture — most reliable method)
         var dlFilename = 'Signed Onboarding – '+record.name+' – '+record.id+'.pdf';
-        doc.save(dlFilename);
+        try{ window._dgCopy = { blob: doc.output('blob'), name: dlFilename }; }catch(e){}
         return doc.output('datauristring').split(',')[1];
       } catch(pdfErr){
         console.warn('PDF generation failed, using HTML fallback:', pdfErr);
@@ -2457,19 +2463,13 @@ function submitForm(){
       fallbackHtml = btoa(unescape(encodeURIComponent(fHtml)));
     }
 
-    // ── Auto-download: PDF already downloaded via doc.save() above.
-    //    If jsPDF wasn't available, download the HTML fallback instead. ─────────
+    // ── Employee copy: nothing downloads automatically (on iPhones a download can
+    //    interrupt the upload). The copy is offered by a button once saving is done. ──
     if(!pdfB64 && fallbackHtml){
       try {
         var rawHtml  = decodeURIComponent(escape(atob(fallbackHtml)));
-        var htmlBlob = new Blob([rawHtml],{type:'text/html'});
-        var htmlUrl  = URL.createObjectURL(htmlBlob);
-        var dlB = document.createElement('a');
-        dlB.href = htmlUrl;
-        dlB.download = 'Signed Onboarding – '+record.name+' – '+record.id+'.html';
-        document.body.appendChild(dlB); dlB.click();
-        setTimeout(function(){ document.body.removeChild(dlB); URL.revokeObjectURL(htmlUrl); }, 1000);
-      } catch(dlErr){ console.warn('HTML fallback download failed:',dlErr); }
+        window._dgCopy = { blob: new Blob([rawHtml],{type:'text/html'}), name: 'Signed Onboarding – '+record.name+' – '+record.id+'.html' };
+      } catch(dlErr){ console.warn('HTML copy not prepared:',dlErr); }
     }
 
     // ── STEPS 2 & 3: Fire AFTER meta completes so Drive folder exists ────────
@@ -2481,7 +2481,9 @@ function submitForm(){
     var permitCaptured = permitFile;
     var voidChequeCaptured = voidChequeFile;
 
-    (metaPromise || Promise.resolve()).then(function(){
+    (metaPromise || Promise.resolve()).then(function(metaRes){
+      var results = [{label:'Your information', res: metaRes}];
+      var jobs = [];
       // STEP 2: Signed package — send PDF if available, otherwise HTML fallback.
       // Never send both: combined payload is too large for Apps Script.
       var packagePayload = {
@@ -2492,24 +2494,71 @@ function submitForm(){
         signedPackagePdf:  pdfB64Captured || null,
         signedPackageHtml: pdfB64Captured ? null : fallbackHtmlCaptured
       };
-      sendToAppsScript(packagePayload, 'Signed Package', backupKey, 'filesSaved');
+      jobs.push(sendToAppsScript(packagePayload, 'Signed Package', backupKey, 'filesSaved')
+        .then(function(r){ results.push({label:'Signed documents', res:r}); }));
 
       // STEP 3: One request per file — avoids large payload timeouts on mobile
       function sendSingleFile(fileObj, fieldName, label){
         if(!fileObj || !fileObj.data) return;
         var p = { type:'uploads', id:record.id, name:record.name, submittedAt:record.submittedAt, files:{} };
         p.files[fieldName] = { name: fileObj.name, data: fileObj.data };
-        sendToAppsScript(p, label, backupKey, 'uploadsSaved');
+        jobs.push(sendToAppsScript(p, label, backupKey, 'uploadsSaved')
+          .then(function(r){ results.push({label:label, res:r}); }));
       }
       sendSingleFile(td1FedCaptured,    'td1Federal', 'TD1 Federal');
       sendSingleFile(td1OntCaptured,    'td1Ontario', 'TD1 Ontario');
       sendSingleFile(permitCaptured,    'workPermit',  'Work Permit');
       sendSingleFile(voidChequeCaptured,'voidCheque',  'Void Cheque');
+      return Promise.all(jobs).then(function(){ return results; });
+    }).then(function(results){
+      var failed = results.filter(function(x){ return !(x.res && x.res.status==='ok'); })
+                          .map(function(x){ return x.label; });
+      showSaveResult(failed);
+    }).catch(function(err){
+      showSaveResult(['Your submission ('+err+')']);
     });
+  } else {
+    showSaveResult(['Your submission (the site is not connected to Google)']);
   }
 
   document.getElementById('success-ref').textContent=record.id;
   document.getElementById('successModal').classList.add('show');
+}
+
+// ---- SAVING STATUS (shown in the success box) ----
+function showSaving(){
+  var st=document.getElementById('save-status');
+  st.style.display='block'; st.style.background='#fff8e6'; st.style.color='#7a5200'; st.style.border='1px solid #f5c26b';
+  st.innerHTML='&#9203; <strong>Saving your documents&hellip;</strong><br>Please keep this page open until this message changes. This can take up to a minute.';
+  document.getElementById('success-msg').textContent='Your onboarding package is being sent to the hotel.';
+  document.getElementById('download-copy-btn').style.display='none';
+  document.getElementById('new-submission-btn').style.display='none';
+  window.onbeforeunload=function(){ return 'Your documents are still saving. Are you sure you want to leave?'; };
+}
+function showSaveResult(failed){
+  window.onbeforeunload=null;
+  var st=document.getElementById('save-status');
+  st.style.display='block';
+  if(!failed.length){
+    st.style.background='#f0fff4'; st.style.color='#276749'; st.style.border='1px solid #9ae6b4';
+    st.innerHTML='&#9989; <strong>All documents were saved.</strong>';
+    document.getElementById('success-msg').textContent='Your onboarding package has been submitted successfully. Your manager will review your documents shortly.';
+  } else {
+    st.style.background='#fff5f5'; st.style.color='#9b2c2c'; st.style.border='1px solid #feb2b2';
+    st.innerHTML='&#9888;&#65039; <strong>Some items did not save:</strong> '+failed.join(', ')+
+      '.<br>Please check your internet connection and contact HR with your reference number below.';
+    document.getElementById('success-msg').textContent='Your submission was received, but not everything was saved.';
+  }
+  if(window._dgCopy) document.getElementById('download-copy-btn').style.display='inline-flex';
+  document.getElementById('new-submission-btn').style.display='inline-flex';
+}
+function downloadMyCopy(){
+  if(!window._dgCopy) return;
+  var url=URL.createObjectURL(window._dgCopy.blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=window._dgCopy.name; a.rel='noopener';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 60000);
 }
 
 // ---- RESET ----
