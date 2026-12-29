@@ -305,6 +305,15 @@ table.admin-table .cross{color:var(--danger);font-size:1rem}
 /* ===== MODAL ===== */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-overlay.show{display:flex}
+#savingOverlay{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;background:#2D3280;color:#fff;text-align:center}
+#savingOverlay.show{display:flex}
+#savingOverlay .saving-inner{max-width:420px}
+#savingOverlay h2{font-size:1.5rem;margin:22px 0 14px;color:#fff}
+#savingOverlay .saving-warn{font-size:1.15rem;font-weight:700;line-height:1.5;background:#F7941D;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+#savingOverlay .saving-sub{font-size:.95rem;opacity:.9}
+#savingOverlay .saving-slow{font-size:.9rem;margin-top:14px;background:rgba(255,255,255,.12);border-radius:8px;padding:10px 12px}
+#savingOverlay .saving-spinner{width:64px;height:64px;margin:0 auto;border:6px solid rgba(255,255,255,.25);border-top-color:#F7941D;border-radius:50%;animation:dgspin 1s linear infinite}
+@keyframes dgspin{to{transform:rotate(360deg)}}
 .modal-box{background:#fff;border-radius:12px;padding:28px;max-width:480px;width:100%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.3)}
 .modal-box h2{color:var(--dg-green);margin-bottom:12px}
 .modal-box p{color:var(--text-mid);margin-bottom:20px;font-size:.9rem}
@@ -1677,6 +1686,15 @@ input.invalid,select.invalid{border-color:var(--danger) !important}
 </div>
 
 <!-- SUCCESS MODAL -->
+<div id="savingOverlay" role="alertdialog" aria-live="assertive" aria-label="Saving your documents">
+  <div class="saving-inner">
+    <div class="saving-spinner"></div>
+    <h2>Saving your documents&hellip;</h2>
+    <p class="saving-warn">Do not close this page or switch apps until you see the green checkmark.</p>
+    <p class="saving-sub">This usually takes less than a minute.</p>
+    <p class="saving-slow" id="saving-slow" style="display:none">Still working&hellip; this is taking longer than usual. Please keep this page open and stay connected to Wi&#8209;Fi or data.</p>
+  </div>
+</div>
 <div class="modal-overlay" id="successModal">
   <div class="modal-box">
     <div class="success-icon">🎉</div>
@@ -2527,16 +2545,20 @@ function submitForm(){
 
 // ---- SAVING STATUS (shown in the success box) ----
 function showSaving(){
-  var st=document.getElementById('save-status');
-  st.style.display='block'; st.style.background='#fff8e6'; st.style.color='#7a5200'; st.style.border='1px solid #f5c26b';
-  st.innerHTML='&#9203; <strong>Saving your documents&hellip;</strong><br>Please keep this page open until this message changes. This can take up to a minute.';
-  document.getElementById('success-msg').textContent='Your onboarding package is being sent to the hotel.';
+  var ov=document.getElementById('savingOverlay');
+  ov.classList.add('show');
+  document.getElementById('saving-slow').style.display='none';
+  clearTimeout(window._dgSlowTimer);
+  window._dgSlowTimer=setTimeout(function(){ document.getElementById('saving-slow').style.display='block'; }, 60000);
+  document.getElementById('save-status').style.display='none';
   document.getElementById('download-copy-btn').style.display='none';
   document.getElementById('new-submission-btn').style.display='none';
   window.onbeforeunload=function(){ return 'Your documents are still saving. Are you sure you want to leave?'; };
 }
 function showSaveResult(failed){
   window.onbeforeunload=null;
+  clearTimeout(window._dgSlowTimer);
+  document.getElementById('savingOverlay').classList.remove('show');
   var st=document.getElementById('save-status');
   st.style.display='block';
   if(!failed.length){
